@@ -3,13 +3,13 @@
         <div class="hero__inner">
             <motion.div class="hero__copy" :style="{ y: copyY, opacity: copyOpacity }">
                 <div class="hero__meta">
-                    <DsBadge tone="ok" :label="hero.availability" />
+                    <DsBadge tone="ok" :label="$t('hero.availability')" />
                     <span class="hero__rule" aria-hidden="true" />
-                    <span class="eyebrow hero__eyebrow">{{ hero.eyebrow }}</span>
+                    <span class="eyebrow hero__eyebrow">{{ $t("hero.eyebrow") }}</span>
                 </div>
 
                 <h1 class="display-2xl hero__title">
-                    <span v-for="(line, i) in hero.titleLines" :key="line" class="hero__line">
+                    <span v-for="(line, i) in titleLines" :key="line" class="hero__line">
                         <motion.span
                             :initial="{ y: '115%' }"
                             :animate="{ y: 0 }"
@@ -26,7 +26,7 @@
                     :animate="{ opacity: 1, y: 0 }"
                     :transition="{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.34 }"
                 >
-                    {{ hero.lead }}
+                    {{ $t("hero.lead") }}
                 </motion.p>
 
                 <motion.div
@@ -36,9 +36,9 @@
                     :transition="{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.45 }"
                 >
                     <DsMagnetic :strength="0.18" :max="12">
-                        <DsButton :to="hero.primaryCta.href" icon="material-symbols:arrow-outward-rounded">{{ hero.primaryCta.label }}</DsButton>
+                        <DsButton :to="hero.primaryHref" icon="material-symbols:arrow-outward-rounded">{{ $t("hero.primaryCta") }}</DsButton>
                     </DsMagnetic>
-                    <DsButton variant="ghost" :to="hero.secondaryCta.href" icon="material-symbols:south-rounded" glyph="down">{{ hero.secondaryCta.label }}</DsButton>
+                    <DsButton variant="ghost" :to="hero.secondaryHref" icon="material-symbols:south-rounded" glyph="down">{{ $t("hero.secondaryCta") }}</DsButton>
                 </motion.div>
             </motion.div>
 
@@ -61,7 +61,7 @@
         </div>
 
         <motion.div class="hero__cue" :style="{ opacity: cueOpacity }" aria-hidden="true">
-            <span class="mono-micro">Scroll</span>
+            <span class="mono-micro">{{ $t("hero.scroll") }}</span>
             <span class="hero__cue-line" />
         </motion.div>
     </section>
@@ -71,6 +71,8 @@
 import { motion, useScroll, useTransform } from "motion-v";
 
 import { hero } from "~/data/landing";
+
+const titleLines = useLocaleList("hero.title");
 
 const heroEl = useTemplateRef<HTMLElement>("heroEl");
 const { scrollYProgress } = useScroll({ target: heroEl, offset: ["start start", "end start"] });

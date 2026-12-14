@@ -5,11 +5,11 @@
             <div class="console__bar">
                 <span class="mono-micro console__bar-live">
                     <span class="ds-pip" />
-                    Live console
+                    {{ $t("hero.console.live") }}
                 </span>
                 <span class="mono-micro console__bar-read">matteo@tratteo.it</span>
                 <span class="console__fill" aria-hidden="true" />
-                <span class="mono-micro console__bar-read">{{ lanes.length }} lanes · {{ signals.length }} signals</span>
+                <span class="mono-micro console__bar-read">{{ $t("hero.console.readout", { lanes: lanes.length, signals: signals.length }) }}</span>
             </div>
         </motion.div>
 
@@ -32,7 +32,7 @@
                     </ClientOnly>
                 </div>
                 <div class="console__role">
-                    <span class="mono-micro console__label">Products out, then I'm</span>
+                    <span class="mono-micro console__label">{{ $t("hero.console.roleLabel") }}</span>
                     <div class="console__role-name">
                         <ClientOnly>
                             <AnimatePresence mode="wait">
@@ -54,11 +54,11 @@
 
         <motion.div v-bind="enter(2)" class="console__item">
             <DsCell padding="none" class="console__cell console__signal">
-                <span class="mono-micro console__label">{{ signals[0].label }}</span>
-                <span class="console__value">{{ signals[0].value }}</span>
-                <span class="mono-micro console__sub">{{ signals[0].note }}</span>
+                <span class="mono-micro console__label">{{ $t("hero.console.signalA") }}</span>
+                <span class="console__value">{{ signals[0]?.value }}</span>
+                <span class="mono-micro console__sub">{{ signals[0]?.note }}</span>
                 <span class="console__meter" aria-hidden="true">
-                    <span v-for="n in TICKS" :key="n" class="console__tick" :class="n <= signals[0].level && 'is-on'" />
+                    <span v-for="n in TICKS" :key="n" class="console__tick" :class="n <= (signals[0]?.level ?? 0) && 'is-on'" />
                 </span>
             </DsCell>
         </motion.div>
@@ -67,7 +67,7 @@
         <motion.div v-bind="enter(3)" class="console__item">
             <DsCell padding="none" class="console__cell console__brands">
                 <div class="console__brands-head mono-micro">
-                    <span class="console__label">Current seats</span>
+                    <span class="console__label">{{ $t("hero.console.seatsLabel") }}</span>
                     <span class="console__label">{{ String(brands.length).padStart(2, "0") }}</span>
                 </div>
                 <a v-for="brand in brands" :key="brand.name" class="console__brand" :href="brand.href" target="_blank" rel="noopener noreferrer">
@@ -86,11 +86,11 @@
 
         <motion.div v-bind="enter(4)" class="console__item">
             <DsCell padding="none" class="console__cell console__signal">
-                <span class="mono-micro console__label">{{ signals[1].label }}</span>
-                <span class="console__value">{{ signals[1].value }}</span>
-                <span class="mono-micro console__sub">{{ signals[1].note }}</span>
+                <span class="mono-micro console__label">{{ $t("hero.console.signalB") }}</span>
+                <span class="console__value">{{ signals[1]?.value }}</span>
+                <span class="mono-micro console__sub">{{ signals[1]?.note }}</span>
                 <span class="console__meter" aria-hidden="true">
-                    <span v-for="n in TICKS" :key="n" class="console__tick" :class="n <= signals[1].level && 'is-on'" />
+                    <span v-for="n in TICKS" :key="n" class="console__tick" :class="n <= (signals[1]?.level ?? 0) && 'is-on'" />
                 </span>
             </DsCell>
         </motion.div>
@@ -98,8 +98,8 @@
         <!-- service index: the five lanes, as part of the console rather than
              orbiting it -->
         <motion.div v-bind="enter(5)" class="console__item console__item--wide">
-            <nav class="console__strip" aria-label="Services">
-                <a v-for="(service, i) in lanes" :key="service" href="/#services" class="console__lane">
+            <nav class="console__strip" :aria-label="$t('hero.console.services')">
+                <a v-for="(service, i) in lanes" :key="service" href="#services" class="console__lane">
                     <span class="mono-micro console__lane-index">[{{ String(i + 1).padStart(2, "0") }}]</span>
                     <span class="mono-micro console__sub console__lane-label">{{ service }}</span>
                 </a>
@@ -140,14 +140,15 @@ const brands: Brand[] = [
 
 /* Two readings, both pulled from the same data the page renders lower down, so
    the console can never contradict the sections. */
-const signals = [
-    { label: "Signal A", value: stats[1]?.value ?? "6", note: stats[1]?.label ?? "Products shipped", level: 7 },
-    { label: "Signal B", value: mods.downloads, note: mods.downloadLabel, level: 11 },
-];
+const { t } = useI18n();
+const lanes = useLocaleList("hero.console.lanes");
+
+const signals = computed(() => [
+    { label: t("hero.console.signalA"), value: stats[1]?.value ?? "6", note: t(`about.stats.${stats[1]?.id ?? "shipped"}`), level: 7 },
+    { label: t("hero.console.signalB"), value: mods.downloads, note: t("mods.downloadLabel"), level: 11 },
+]);
 
 const TICKS = 12;
-
-const lanes = ["Software", "AI & LLM", "MVP", "Consultancy", "SEO · AEO · GEO"];
 
 /* The console boots row by row, which replaces the orbiting tags the old widget
    used to fling out. */
@@ -164,7 +165,7 @@ let timer: ReturnType<typeof setInterval> | undefined;
 
 onMounted(() => {
     timer = setInterval(() => {
-        roleIndex.value = (roleIndex.value + 1) % hero.roles.length;
+        roleIndex.value = (roleIndex.value + 1) % hero.slides.length;
     }, 2800);
 });
 
@@ -172,8 +173,9 @@ onUnmounted(() => {
     if (timer) clearInterval(timer);
 });
 
-const role = computed(() => hero.roles[roleIndex.value] ?? hero.roles[0]);
-const image = computed(() => hero.images[roleIndex.value] ?? hero.images[0]);
+const slide = computed(() => hero.slides[roleIndex.value] ?? hero.slides[0] ?? { key: "hero.roles.diving", image: "/avatar/trat_dive.webp" });
+const role = computed(() => t(slide.value.key));
+const image = computed(() => slide.value.image);
 </script>
 
 <style lang="css" scoped>

@@ -1,0 +1,701 @@
+{
+    "nav": {
+        "services": "Servizi",
+        "work": "Lavori",
+        "about": "Chi sono",
+        "offScreen": "Fuori schermo",
+        "contact": "Contatti",
+        "blog": "Blog",
+        "mods": "Mod Minecraft",
+        "cta": "Scrivimi",
+        "home": "Matteo Beltrame, home",
+        "openMenu": "Apri il menu",
+        "primary": "Principale",
+        "mobile": "Mobile",
+        "language": "Lingua"
+    },
+    "language": {
+        "en": "English",
+        "it": "Italiano"
+    },
+    "common": {
+        "copy": "Copia",
+        "copied": "Copiato",
+        "copyLink": "Copia link",
+        "copyLinkDone": "Copiato",
+        "backHome": "Torna alla home",
+        "readSomething": "Leggi qualcosa di utile",
+        "emailMe": "Scrivimi",
+        "switchThemeLight": "Passa al tema chiaro",
+        "switchThemeDark": "Passa al tema scuro"
+    },
+    "hero": {
+        "availability": "Disponibile per nuovi progetti",
+        "eyebrow": "Matteo Beltrame · CTO di Hybrida · Founder di Reviy",
+        "title": [
+            "Problemi in.",
+            "Prodotti out."
+        ],
+        "lead": "Sono Matteo. Progetto, costruisco e porto in produzione software: piattaforme AI, applicazioni web, sistemi embedded, tutto lo stack. Portami qualcosa che si è bloccato e te lo restituisco funzionante.",
+        "primaryCta": "Scrivimi",
+        "secondaryCta": "Guarda cosa costruisco",
+        "scroll": "Scorri",
+        "roles": {
+            "diving": "Immersioni",
+            "climbing": "Arrampicata",
+            "skiing": "Sci",
+            "hiking": "Trekking",
+            "lifting": "Sala pesi"
+        },
+        "console": {
+            "live": "Console live",
+            "readout": "{lanes} corsie · {signals} segnali",
+            "roleLabel": "Prodotti out, poi sono",
+            "seatsLabel": "Posti attuali",
+            "signalA": "Segnale A",
+            "signalB": "Segnale B",
+            "services": "Servizi",
+            "lanes": [
+                "Software",
+                "AI e LLM",
+                "MVP",
+                "Consulenza",
+                "SEO · AEO · GEO"
+            ]
+        }
+    },
+    "services": {
+        "eyebrow": "Cosa faccio davvero",
+        "title": [
+            "Otto modi",
+            "per farti arrivare in produzione."
+        ],
+        "lead": "Che tu parta da una pagina bianca o da un codice che ti è sfuggito di mano, qui c'è una corsia. E se la tua non c'è, l'indirizzo email serve a quello.",
+        "items": {
+            "software": {
+                "title": "Sviluppo software",
+                "description": "Full-stack su web, mobile, desktop ed embedded. Una persona che tiene tutta la filiera, dal modello dati al pulsante di deploy."
+            },
+            "mvp": {
+                "title": "Sviluppo MVP",
+                "description": "Valida l'idea prima di finanziare la roadmap. Veloce, mirato, e costruito per crescere nella cosa vera."
+            },
+            "ai": {
+                "title": "Integrazione AI e LLM",
+                "description": "AI che si guadagna il posto. Agenti, copiloti, automazioni e valutazione, dentro prodotti che le persone usano già."
+            },
+            "seo": {
+                "title": "SEO, AEO e GEO",
+                "description": "Farsi trovare dove la gente guarda: Google, ma anche ChatGPT, Gemini e Perplexity. Struttura, contenuti e segnali per i motori che rispondono."
+            },
+            "consultancy": {
+                "title": "Consulenza tecnica e ICT",
+                "description": "Allineare la tecnologia al business. Audit, architettura, roadmap e le decisioni che evitano di bruciare budget sulla cosa sbagliata."
+            },
+            "fractionalCto": {
+                "title": "CTO frazionario",
+                "description": "Leadership tecnica senior senza la fattura a tempo pieno. Team, codice, priorità: mani ferme sul volante."
+            },
+            "coaching": {
+                "title": "Coaching e tutoring",
+                "description": "Far crescere una persona o un team, un progetto reale alla volta. Qui vive il percorso di adozione AI per le aziende: formazione, poi un flusso di lavoro per reparto.",
+                "cta": "Apri il percorso di formazione AI"
+            },
+            "growth": {
+                "title": "Ottimizzazione e crescita",
+                "description": "Far rendere quello che hai già. Trovare i colli di bottiglia, toglierli, e lasciare che i numeri si accumulino."
+            }
+        }
+    },
+    "work": {
+        "eyebrow": "Lavori scelti",
+        "title": [
+            "Cose che ho costruito,",
+            "e davvero portato in produzione."
+        ],
+        "lead": "Alcuni sono prodotti, altri strumenti, un paio sono esperimenti che hanno trovato utenti veri. Ognuno è vivo (o lo è stato, finché non ho imparato quello che serviva).",
+        "status": {
+            "shipped": "In produzione",
+            "validating": "In validazione",
+            "archived": "Archiviato"
+        },
+        "items": {
+            "reviy": {
+                "title": "Reviy",
+                "role": "Founder e CTO",
+                "description": "La piattaforma SaaS che crea e ottimizza contenuti perché il tuo brand sia la prima raccomandazione sulle piattaforme di ricerca AI."
+            },
+            "bubblet": {
+                "title": "Bubblet",
+                "role": "Creatore",
+                "description": "Rende vivi i siti. Un hub gratuito e personalizzabile: si aggiunge a qualsiasi sito e mostra informazioni personali, progetti, notizie e link affiliati."
+            },
+            "depthlog": {
+                "title": "Depthlog",
+                "role": "Creatore",
+                "description": "Il log delle immersioni più preciso, semplice e versatile che c'è, con il suo compagno."
+            },
+            "agendista": {
+                "title": "Agendista",
+                "role": "Founder e creatore",
+                "description": "Libera il tuo tempo automatizzando le prenotazioni."
+            },
+            "codemeup": {
+                "title": "Codemeup",
+                "role": "Creatore",
+                "description": "Incorpora snippet di codice direttamente da GitHub in un lampo."
+            },
+            "wildspace": {
+                "title": "Wildspace (ex Atera)",
+                "role": "Creatore e founder",
+                "description": "La prima piattaforma software che collega direttamente gli appassionati di outdoor con gli imprenditori del settore."
+            }
+        }
+    },
+    "about": {
+        "eyebrow": "Chi c'è dietro lo schermo",
+        "title": [
+            "Chiamala carriera,",
+            "o chiamala curiosità."
+        ],
+        "paragraphs": [
+            "Ho scritto codice di simulazione per l'aerospazio e la difesa, ho guidato il lato tecnico di un'azienda come CTO e ho portato prodotti in produzione da solo, dal primo commit alla prima fattura. Alcuni hanno vinto. Altri mi hanno insegnato più di quanto abbiano guadagnato. Tutti sono arrivati in produzione.",
+            "Oggi guido la tecnologia di Hybrida e costruisco Reviy, la piattaforma AI che fa consigliare i brand quando qualcuno chiede a ChatGPT, Gemini o Perplexity chi assumere. Quando non spedisco codice, sono fuori: in acqua, su una parete o su una montagna."
+        ],
+        "marquee": [
+            "Software",
+            "AI",
+            "Prodotto",
+            "Strategia",
+            "Crescita",
+            "Design",
+            "Infrastruttura"
+        ],
+        "stats": {
+            "cumLaude": "110 e lode, due volte",
+            "shipped": "Prodotti in produzione",
+            "cto": "Hybrida",
+            "espresso": "Espressi da Tiramisù"
+        },
+        "experience": {
+            "eyebrow": "Esperienza",
+            "items": {
+                "hybrida": {
+                    "role": "Chief Technology Officer",
+                    "period": "Oggi",
+                    "description": "Guido la tecnologia e la direzione di prodotto dello studio, dall'architettura alla consegna.",
+                    "kind": "Venture"
+                },
+                "reviy": {
+                    "role": "Founder e CTO",
+                    "period": "Oggi",
+                    "description": "Costruisco la piattaforma AI che rende i brand la prima raccomandazione nella ricerca AI. Prodotto, engineering, tutto.",
+                    "kind": "Prodotto"
+                },
+                "mentally": {
+                    "role": "Lead Developer e Chief Technical Manager",
+                    "period": "Passato",
+                    "description": "Ho gestito il lato tecnico dell'azienda: dai requisiti di business ai progetti consegnati.",
+                    "kind": "Venture"
+                },
+                "leonardo": {
+                    "role": "System Engineer",
+                    "period": "Passato",
+                    "description": "Ho costruito sistemi di simulazione per aerospazio e difesa.",
+                    "kind": "Corporate"
+                }
+            }
+        },
+        "education": {
+            "eyebrow": "Formazione",
+            "items": {
+                "msc": {
+                    "title": "Laurea magistrale in Informatica",
+                    "grade": "110/110 e lode",
+                    "thesis": "EQDR: Elite Quantum Diffusion Recombination Operator",
+                    "abstract": "Un nuovo operatore di ricombinazione quantistica per un algoritmo di ottimizzazione genetica quantistica, che estende la ricerca di Grover a problemi reali basati sulla fitness."
+                },
+                "bsc": {
+                    "title": "Laurea in Ingegneria Informatica",
+                    "grade": "110/110 e lode",
+                    "thesis": "EnNEAT: Enhanced Neuroevolution of Augmenting Topologies",
+                    "abstract": "La fusione di algoritmi genetici dinamici e NEAT in un algoritmo di apprendimento non supervisionato migliorato."
+                }
+            }
+        }
+    },
+    "interests": {
+        "eyebrow": "Fuori schermo",
+        "title": [
+            "Metà di me",
+            "succede fuori."
+        ],
+        "lead": "Le migliori sessioni di debug succedono a trenta metri sott'acqua, a metà di una parete o un'ora dentro una salita. Lo sport tiene la testa libera per i problemi che la meritano.",
+        "prompt": "whoami",
+        "label": "Shell pronta · {count} interessi indicizzati",
+        "items": {
+            "diving": {
+                "name": "Immersioni",
+                "note": "I pensieri migliori arrivano sott'acqua."
+            },
+            "climbing": {
+                "name": "Arrampicata",
+                "note": "Certi problemi si risolvono con le mani."
+            },
+            "skiing": {
+                "name": "Sci",
+                "note": "Scegli la linea e non mollarla."
+            },
+            "hiking": {
+                "name": "Trekking",
+                "note": "Giri lunghi, passi corti."
+            },
+            "training": {
+                "name": "Sala pesi",
+                "note": "Presentati, ripeti, accumula."
+            }
+        }
+    },
+    "mods": {
+        "label": "Fuori orario · Minecraft",
+        "title": "Sì, moddo anche Minecraft.",
+        "description": "Una manciata di mod con un conteggio di download a sei cifre, in silenzio. Perché a volte vuoi solo una cassa che si teletrasporta.",
+        "downloadLabel": "download su CurseForge",
+        "badge": "{count} mod attive",
+        "browse": "Sfoglia le mod"
+    },
+    "contact": {
+        "eyebrow": "Una call to action, ed è questa",
+        "title": [
+            "Parliamone."
+        ],
+        "lead": "Niente form. Niente funnel. Niente filtri. Raccontami cosa stai costruendo o cosa si è rotto, e ti rispondo con una risposta diretta, di solito entro un giorno.",
+        "primaryCta": "Scrivimi",
+        "location": "Basato in Italia · Lavoro ovunque",
+        "coordinates": "Coordinate",
+        "readout": "42.5° N · 12.5° E · CET · Remote first"
+    },
+    "footer": {
+        "online": "Sistema online",
+        "build": "Build {year}",
+        "ident": "Identità",
+        "identText": "Informatico, solopreneur in costruzione: sono uscito dal mondo del lavoro per diventare il capo di me stesso.",
+        "navigation": "Navigazione",
+        "elsewhere": "Altrove",
+        "coordinates": "Coordinate",
+        "backToTop": "Torna su"
+    },
+    "blog": {
+        "eyebrow": "Archivio",
+        "title": [
+            "Un blog davvero utile,",
+            "senza fuffa."
+        ],
+        "lead": "Tutorial, note tecniche e qualche approfondimento. Tutto quello che c'è qui è qualcosa che ho davvero costruito, quindi arriva con gli errori inclusi.",
+        "search": "Cerca nell'archivio",
+        "count": "{count} voci",
+        "countOne": "1 voce",
+        "emptyLabel": "Nessuna voce",
+        "emptyText": "Non c'è ancora niente pubblicato. Sto scrivendo, mica parlando: dammi un minuto.",
+        "backHome": "Torna alla home",
+        "new": "Nuovo"
+    },
+    "article": {
+        "archive": "Archivio",
+        "actions": "Azioni",
+        "watchVideo": "Guarda il video",
+        "openRepository": "Apri il repository",
+        "allArticles": "Tutti gli articoli",
+        "related": "Articoli correlati",
+        "previous": "Precedente",
+        "next": "Successivo",
+        "moreAboutMe": "Altro su di me",
+        "readingTime": "{minutes} min di lettura",
+        "published": "Pubblicato",
+        "translationMissing": "Questo articolo per ora esiste solo in inglese.",
+        "readInEnglish": "Leggilo in inglese"
+    },
+    "modsPage": {
+        "eyebrow": "Fuori orario",
+        "title": [
+            "Sì, moddo",
+            "anche Minecraft."
+        ],
+        "lead": "Cinque mod che ho scritto e mantengo ancora, quasi tutte piccole correzioni di qualità della vita per problemi che il gioco base non ha mai risolto. Tutte gratuite, tutte open source.",
+        "browse": "Sfoglia le mod",
+        "stats": {
+            "downloads": "download su CurseForge",
+            "published": "Mod pubblicate",
+            "loaders": "Loader"
+        },
+        "badges": {
+            "live": "Attive",
+            "maintained": "Mantenute",
+            "supported": "Supportati"
+        },
+        "plate": "Immagine di gioco · Java Edition",
+        "list": "Le mod",
+        "entries": "{count} voci",
+        "support": "Sostegno",
+        "supportRead": "Gratis · Nessuna ads · Nessun paywall",
+        "supportText": "Le mod restano gratuite. Se una ti ha risparmiato un mal di testa, puoi restituire qualcosa, e finisce dritto nella prossima release.",
+        "items": {
+            "transferChest": {
+                "description": "Trasferisci oggetti in qualsiasi momento e in qualsiasi dimensione, in un lampo."
+            },
+            "launchers": {
+                "description": "Lancia qualsiasi cosa: oggetti, entità, giocatori e altro."
+            },
+            "chunkLoader": {
+                "description": "Un chunk loader semplicissimo eppure funzionante, ispirato al gioco base."
+            },
+            "multihopper": {
+                "description": "Introduce una tramoggia intelligente che non si intasa di oggetti durante il trasferimento."
+            },
+            "notThatItem": {
+                "description": "Smetti di raccogliere spazzatura quando non vuoi. Introduce un filtro che impedisce di raccogliere oggetti indesiderati."
+            }
+        }
+    },
+    "errors": {
+        "signalLost": "Segnale perso",
+        "notFoundTitle": "Questa pagina si è spostata, o non è mai esistita.",
+        "notFoundMessage": "Il link è morto o l'indirizzo ha un refuso. Il resto del sito sta bene.",
+        "serverTitle": "Qualcosa si è rotto dalla mia parte.",
+        "genericTitle": "La richiesta non è passata.",
+        "genericMessage": "Riprova, di solito funziona al secondo tentativo.",
+        "ogTitle": "Segnale perso.",
+        "ogSubtitle": "Quella pagina non c'è, ma il resto del sito sì."
+    },
+    "service": {
+        "hero": {
+            "availability": "Calendario aperto per il primo trimestre 2027",
+            "eyebrow": "Formazione e adozione AI per aziende",
+            "title": [
+                "Usate l'AI.",
+                "Non la state sfruttando."
+            ],
+            "lead": "Le licenze sono pagate, gli account aperti, l'abitudine no. In quattro settimane il team impara a usare davvero gli strumenti che ha già, sui suoi documenti, e ogni reparto porta a casa un flusso che gira.",
+            "primaryCta": "Scrivimi",
+            "secondaryCta": "Come funziona",
+            "pathLabel": "Il percorso",
+            "pathFoot": "Fasi 1 e 2 in un unico incarico. La fase 3 si quota a parte.",
+            "specs": [
+                {
+                    "label": "Avvio",
+                    "value": "Gennaio 2027"
+                },
+                {
+                    "label": "Dove",
+                    "value": "In presenza e da remoto"
+                },
+                {
+                    "label": "Persone",
+                    "value": "Da 6 a 30"
+                }
+            ],
+            "stats": [
+                {
+                    "value": "4",
+                    "label": "settimane, dall'avvio alla verifica"
+                },
+                {
+                    "value": "1",
+                    "label": "flusso attivo per reparto"
+                },
+                {
+                    "value": "0",
+                    "label": "licenze da comprare"
+                }
+            ]
+        },
+        "problem": {
+            "eyebrow": "Il punto di partenza",
+            "title": [
+                "L'AI è accesa.",
+                "Nessuno sa se sta rendendo."
+            ],
+            "lead": "Non è un problema di strumenti. È che nessuno vi ha detto come si usano bene, e non c'è un modo per accorgersene.",
+            "items": {
+                "licence": {
+                    "title": "Pagate, aperte, quasi usate",
+                    "body": "Due o tre persone le usano ogni giorno. Le altre hanno provato, non hanno trovato il modo, e sono tornate a fare come prima."
+                },
+                "generic": {
+                    "title": "Nessun metro per capire se andate bene",
+                    "body": "Ognuno ha il suo metodo, nessuno sa se è quello giusto, e non c'è un posto dove confrontarlo."
+                },
+                "rules": {
+                    "title": "Nessuno sa cosa ottimizzare",
+                    "body": "Tra «lo uso» e «lo uso bene» ci sono skill, dati, permessi e controlli. È lì che si guadagna tempo, ed è lì che nessuno vi ha accompagnato."
+                }
+            },
+            "closing": "Non serve un altro corso. Serve qualcuno che guardi come lavorate e vi mostri come farlo meglio."
+        },
+        "selfCheck": {
+            "eyebrow": "Autodiagnosi",
+            "title": "Quanto la state usando, davvero?",
+            "lead": "Cinque domande, risposta sì o no. Non serve sapere come funziona l'AI: serve sapere cosa succede in azienda.",
+            "items": [
+                "Nell'ultima settimana l'AI l'ha aperta più di una persona.",
+                "Se un collega chiede come si fa una cosa con l'AI, la risposta è sempre la stessa.",
+                "Sapete quali documenti non vanno mai caricati in una chat.",
+                "Almeno un lavoro ripetitivo lo fa già l'AI, non solo qualcuno che ci ha provato.",
+                "Sapete dire quanto tempo vi fa risparmiare in un mese."
+            ],
+            "yes": "Sì",
+            "no": "No",
+            "progress": "{answered} di {total} risposte",
+            "pending": "Rispondi alle cinque domande per vedere il risultato.",
+            "mailSubject": "Formazione AI · autodiagnosi",
+            "verdicts": [
+                {
+                    "range": "0–1",
+                    "text": "Siete all'inizio: gli strumenti ci sono, l'uso no. È il punto da cui si recupera più in fretta.",
+                    "cta": "Parliamone"
+                },
+                {
+                    "range": "2–3",
+                    "text": "Qualcosa funziona, ma ognuno a modo suo. Il passo è rendere l'uso condiviso.",
+                    "cta": "Ti dico cosa manca"
+                },
+                {
+                    "range": "4–5",
+                    "text": "Siete più avanti della media. Il passo successivo sono i collegamenti ai vostri sistemi.",
+                    "cta": "Parliamo della fase 3"
+                }
+            ]
+        },
+        "method": {
+            "eyebrow": "Il metodo",
+            "title": [
+                "Tre fasi.",
+                "Quattro settimane."
+            ],
+            "lead": "Ogni fase porta un obiettivo, non una durata.",
+            "phases": {
+                "base": {
+                    "index": "01",
+                    "tag": "Fase 1",
+                    "title": "Base comune",
+                    "objective": "Prompt, skill e dati per tutti",
+                    "body": "Due sessioni in aula unica, sui vostri account, esercizi divisi per reparto."
+                },
+                "departments": {
+                    "index": "02",
+                    "tag": "Fase 2",
+                    "title": "Un flusso per reparto",
+                    "objective": "Un flusso reale, attivo sui vostri account",
+                    "body": "Questionario, intervista, sessione operativa, kit in cinque giorni, verifica in settimana quattro."
+                },
+                "systems": {
+                    "index": "03",
+                    "tag": "Fase 3",
+                    "title": "Sistemi su misura",
+                    "objective": "Connettori e automazioni",
+                    "body": "Quando i flussi girano, li colleghiamo ai sistemi che già usate. Quotata a parte."
+                }
+            },
+            "weeksLabel": "Quattro settimane, così",
+            "weeks": [
+                {
+                    "index": "W1",
+                    "title": "Due sessioni, tutto il team"
+                },
+                {
+                    "index": "W2",
+                    "title": "Tecnico e amministrazione"
+                },
+                {
+                    "index": "W3",
+                    "title": "Commerciale e vendite"
+                },
+                {
+                    "index": "W4",
+                    "title": "Verifica e correzioni"
+                }
+            ],
+            "note": "Nessuna tariffa oraria e nessuna durata scritta nell'offerta: si quota per obiettivo."
+        },
+        "deliverables": {
+            "eyebrow": "Cosa resta",
+            "title": [
+                "Non slide. Cose che girano."
+            ],
+            "lead": "Tutto caricato sui vostri account. I colleghi nuovi lo ereditano.",
+            "items": {
+                "skill": {
+                    "title": "Skill per reparto",
+                    "body": "Condivise e versionate, scritte insieme."
+                },
+                "instructions": {
+                    "title": "Istruzioni dell'assistente",
+                    "body": "Tono, formato e limiti di ogni reparto."
+                },
+                "sheets": {
+                    "title": "Schede di flusso",
+                    "body": "Input, passaggi, controlli, responsabile."
+                },
+                "library": {
+                    "title": "Librerie di richieste",
+                    "body": "Da cinque a dieci per reparto."
+                },
+                "policy": {
+                    "title": "Bozza di policy AI",
+                    "body": "Cosa si può incollare, e chi valida."
+                }
+            }
+        },
+        "proof": {
+            "eyebrow": "Le prove",
+            "title": [
+                "Quanto tempo cambia"
+            ],
+            "lead": "I flussi dell'ultimo percorso, prima e dopo. Numeri obiettivo, non promesse: si sostituiscono con le misure del primo cliente.",
+            "time": {
+                "title": "Tempo per attività, prima e dopo",
+                "caption": "Minuti per attività, presi dai flussi dell'ultimo percorso. Il badge dice se il numero è un obiettivo o una misura."
+            },
+            "basis": {
+                "target": "Obiettivo",
+                "measured": "Misurato",
+                "placeholder": "Serie segnaposto"
+            },
+            "activities": {
+                "report": "Relazione tecnica dai dati di impianto",
+                "offer": "Offerta tecnico-commerciale",
+                "filing": "Controllo pratica: GSE, incentivi, connessioni",
+                "notes": "Note di un incontro e follow-up"
+            },
+            "unit": "min",
+            "minutes": "{minutes} min"
+        },
+        "clients": {
+            "eyebrow": "Chi lo usa",
+            "title": "Aziende che lo usano",
+            "lead": "Stesso punto di partenza: strumenti già pagati e poca chiarezza su come usarli.",
+            "note": "Nomi e marchi usati con permesso."
+        },
+        "calculator": {
+            "eyebrow": "I vostri numeri",
+            "title": "Quanto tempo restituisce?",
+            "lead": "Muovi gli slider: conta l'ordine di grandezza, non il decimale.",
+            "people": "Persone coinvolte",
+            "hours": "Ore ripetitive a persona, ogni settimana",
+            "hourly": "Costo orario aziendale",
+            "gain": "Quota di quel lavoro che l'assistente si prende",
+            "units": {
+                "people": "persone",
+                "hours": "h/settimana",
+                "hourly": "€/h",
+                "gain": "%"
+            },
+            "outputs": {
+                "week": "Ore restituite ogni settimana",
+                "year": "Ore all'anno, 46 settimane lavorate",
+                "value": "Valore all'anno",
+                "weeks": "Settimane di lavoro restituite"
+            },
+            "disclaimer": "Presuppone che quelle ore vengano davvero riallocate, che è la parte che un corso non fa.",
+            "cta": "Chiedi un preventivo",
+            "reset": "Reimposta",
+            "mailSubject": "Formazione AI · richiesta preventivo",
+            "mailBody": "Ciao Matteo,\n\nvorrei un preventivo per il percorso di adozione AI. I nostri numeri:\n\nPersone: {people}\nOre ripetitive a persona a settimana: {hours}\nCosto orario: {hourly} €/h\nQuota che l'assistente può prendersi: {gain}%\n\nOre restituite ogni settimana: {week}\nOre all'anno: {year}\n\nGrazie,"
+        },
+        "faq": {
+            "eyebrow": "Domande",
+            "title": [
+                "Quelle che arrivano prima della prima call."
+            ],
+            "items": [
+                {
+                    "question": "Dobbiamo comprare le licenze?",
+                    "answer": "No. Il percorso gira sugli account che avete già. Se state ancora scegliendo un piano, guardiamo insieme connettori e impostazioni di amministrazione prima che vi impegnate."
+                },
+                {
+                    "question": "Quante persone possono partecipare?",
+                    "answer": "La base comune funziona da sei a trenta persone in un'aula; le sessioni per reparto si dimensionano sul reparto. L'offerta si quota per obiettivo, non a persona."
+                },
+                {
+                    "question": "Usiamo ChatGPT, non Claude. Funziona lo stesso?",
+                    "answer": "Il metodo non dipende dal fornitore: prompt, skill, connettori e regole sui dati si trasferiscono. Gli esercizi si adattano a quello che pagate già."
+                },
+                {
+                    "question": "Cosa serve da parte nostra?",
+                    "answer": "Un responsabile interno, un amministratore dell'account e un documento reale per reparto. Senza il documento, gli esercizi restano teorici."
+                },
+                {
+                    "question": "E dopo le quattro settimane?",
+                    "answer": "Una verifica con le correzioni, poi una scelta: fermarsi, estendere le skill ad altri casi, o passare alla fase tre con i connettori ai vostri sistemi."
+                }
+            ]
+        },
+        "cta": {
+            "eyebrow": "Un passo",
+            "title": [
+                "Dimmi quante persone,",
+                "e cosa fanno."
+            ],
+            "lead": "Rispondo entro un giorno, con una risposta diretta: se il percorso vi serve, e da dove partire.",
+            "button": "Scrivimi",
+            "note": "Basato in Italia · In presenza nel Lazio, da remoto altrove"
+        },
+        "hub": {
+            "eyebrow": "Servizi",
+            "title": [
+                "Cosa posso fare",
+                "per un'azienda."
+            ],
+            "lead": "Otto corsie, una persona. Quella con una pagina propria oggi è il percorso di adozione AI: le altre sono descritte qui e si quotano su richiesta.",
+            "open": "Apri",
+            "cta": "Dimmi cosa si è bloccato",
+            "stepsLabel": "Come si lavora",
+            "steps": [
+                {
+                    "title": "Una call di venti minuti",
+                    "body": "Mi raccontate cosa fate, quali strumenti avete già e dove vi siete fermati. Esco con una risposta diretta, non con un preventivo gonfiato."
+                },
+                {
+                    "title": "Perimetro e prezzo per obiettivo",
+                    "body": "Prezzo fisso, per iscritto, con quello che è dentro e quello che resta fuori. Nessuna tariffa oraria, nessuna sorpresa a metà."
+                },
+                {
+                    "title": "Si costruisce, poi si verifica",
+                    "body": "Si lavora sui vostri account e sui vostri documenti. Alla fine si guarda cosa è cambiato davvero nel lavoro di ogni giorno."
+                }
+            ],
+            "closing": "Se quello che serve non è qui, probabilmente è una delle altre sette corsie: la prima call serve anche a dirlo."
+        },
+        "breadcrumb": {
+            "services": "Servizi",
+            "service": "Formazione e adozione AI"
+        }
+    },
+    "seo": {
+        "home": {
+            "title": "Matteo Beltrame · Problemi in, prodotti out",
+            "description": "CTO di Hybrida, founder di Reviy. Progetto, costruisco e porto in produzione software: piattaforme AI, applicazioni web, sistemi embedded. E aiuto i brand a farsi trovare su Google e nella ricerca AI. Raccontami cosa si è bloccato."
+        },
+        "services": {
+            "title": "Servizi · Matteo Beltrame",
+            "description": "Software, integrazione AI, visibilità nella ricerca e consulenza tecnica. Una persona che tiene la filiera, dal modello dati al pulsante di deploy."
+        },
+        "serviceAi": {
+            "title": "Formazione e adozione AI per aziende · Matteo Beltrame",
+            "description": "Le licenze sono pagate, l'abitudine no. Quattro settimane per usare davvero gli strumenti AI che avete già: due sessioni per tutto il team, un flusso di lavoro attivo per reparto, verifica alla quarta settimana."
+        },
+        "articles": {
+            "title": "Il posto sicuro per nerd e sviluppatori",
+            "description": "Tutorial di programmazione, notizie tecniche, progetti di ogni tipo e ogni tanto un po' di chiacchiere."
+        },
+        "mods": {
+            "title": "Trat Minecraft Mods",
+            "description": "Costruisco mod di Minecraft con più di 500k download."
+        },
+        "ogSubtitle": {
+            "articles": "Blog per nerd",
+            "services": "Una persona, tutta la filiera",
+            "serviceAi": "Adozione AI, quattro settimane"
+        }
+    }
+}

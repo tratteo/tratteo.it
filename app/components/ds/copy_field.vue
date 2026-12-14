@@ -1,11 +1,11 @@
 <template>
-    <button class="ds-copy" type="button" :aria-label="`Copy ${value}`" @click="copy">
+    <button class="ds-copy" type="button" :aria-label="`${$t('common.copy')} ${value}`" @click="copy">
         <span class="ds-copy__lead">
             <u-icon name="material-symbols:mail-outline-rounded" class="size-4" />
         </span>
         <span class="ds-copy__value">{{ value }}</span>
         <span class="ds-copy__state" :class="copied && 'is-copied'">
-            <span class="ds-copy__label mono-micro">{{ copied ? "Copied" : "Copy" }}</span>
+            <span class="ds-copy__label mono-micro">{{ copied ? $t("common.copied") : $t("common.copy") }}</span>
             <u-icon :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-outline-rounded'" class="size-3.5" />
         </span>
     </button>

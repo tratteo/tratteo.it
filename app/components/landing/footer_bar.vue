@@ -3,54 +3,54 @@
         <div class="footer__telemetry">
             <span class="footer__live mono-micro">
                 <span class="ds-pip" />
-                System online
+                {{ $t("footer.online") }}
             </span>
             <span class="mono-micro footer__read">{{ clock }}</span>
             <span class="mono-micro footer__read">{{ zone }}</span>
             <span class="footer__fill" aria-hidden="true" />
-            <span class="mono-micro footer__read">Build {{ year }}</span>
+            <span class="mono-micro footer__read">{{ $t("footer.build", { year }) }}</span>
         </div>
 
         <div class="footer__matrix ds-matrix ds-matrix--closed ds-bleed">
             <div class="footer__col">
-                <span class="footer__label mono-micro">Ident</span>
+                <span class="footer__label mono-micro">{{ $t("footer.ident") }}</span>
                 <p class="footer__name">© {{ year }} {{ appMeta.author.name }}</p>
-                <p class="footer__ident">{{ appMeta.author.description }}</p>
+                <p class="footer__ident">{{ $t("footer.identText") }}</p>
             </div>
 
-            <nav class="footer__col" aria-label="Footer">
-                <span class="footer__label mono-micro">Navigation</span>
-                <a v-for="(item, i) in nav" :key="item.href" :href="item.href" class="footer__link">
+            <nav class="footer__col" :aria-label="$t('footer.navigation')">
+                <span class="footer__label mono-micro">{{ $t("footer.navigation") }}</span>
+                <NuxtLink v-for="(item, i) in nav" :key="item.href" :to="localePath(item.href)" class="footer__link">
                     <span class="footer__link-index mono-micro">[{{ String(i + 1).padStart(2, "0") }}]</span>
-                    <span>{{ item.label }}</span>
-                </a>
+                    <span>{{ $t(item.labelKey) }}</span>
+                </NuxtLink>
             </nav>
 
             <div class="footer__col">
-                <span class="footer__label mono-micro">Elsewhere</span>
+                <span class="footer__label mono-micro">{{ $t("footer.elsewhere") }}</span>
                 <NuxtLink to="/articles" class="footer__link">
                     <span class="footer__link-index mono-micro">[06]</span>
-                    <span>Blog</span>
+                    <span>{{ $t("nav.blog") }}</span>
                 </NuxtLink>
                 <NuxtLink to="/minecraft-mods" class="footer__link">
                     <span class="footer__link-index mono-micro">[07]</span>
-                    <span>Minecraft mods</span>
+                    <span>{{ $t("nav.mods") }}</span>
                 </NuxtLink>
             </div>
 
             <div class="footer__col">
-                <span class="footer__label mono-micro">Coordinates</span>
+                <span class="footer__label mono-micro">{{ $t("footer.coordinates") }}</span>
                 <a :href="`mailto:${email}`" class="footer__link">
                     <span class="footer__link-index mono-micro">[08]</span>
                     <span>{{ email }}</span>
                 </a>
                 <span class="contact__location mono-micro">
                     <u-icon name="twemoji:flag-italy" class="footer__flag" />
-                    {{ contact.location }}
+                    {{ $t("contact.location") }}
                 </span>
                 <a href="#" class="footer__link" @click.prevent="scrollTop">
                     <span class="footer__link-index mono-micro">[09]</span>
-                    <span>Back to top</span>
+                    <span>{{ $t("footer.backToTop") }}</span>
                 </a>
             </div>
         </div>
@@ -59,11 +59,12 @@
 
 <script lang="ts" setup>
 import { appMeta } from "~/app.meta";
-import { contact, nav } from "~/data/landing";
+import { nav } from "~/data/landing";
 
 const email = appMeta.author.email;
 const year = new Date().getFullYear();
 const prefersReduced = usePreferredReducedMotion();
+const localePath = useLocalePath();
 
 /* The clock is client only so the prerendered markup stays deterministic. */
 const now = ref<Date | null>(null);

@@ -4,9 +4,9 @@
             <div class="article__head ds-matrix ds-bleed">
                 <div class="ds-head-row article__head-row">
                     <div class="article__crumb">
-                        <NuxtLink to="/articles" class="eyebrow article__crumb-link">
+                        <NuxtLink :to="localePath('/articles')" class="eyebrow article__crumb-link">
                             <u-icon name="material-symbols:north-rounded" class="size-3 article__crumb-glyph" />
-                            Archive
+                            {{ $t("article.archive") }}
                         </NuxtLink>
                         <span class="article__rule" aria-hidden="true" />
                         <span class="mono-micro article__crumb-read">{{ date }} · {{ readingTime }}</span>
@@ -52,7 +52,7 @@
                             </template>
                             <template #actions>
                                 <DsButton v-if="data.author.url" :to="data.author.url" external variant="ghost" size="sm" icon="material-symbols:arrow-outward-rounded">
-                                    More about me
+                                    {{ $t("article.moreAboutMe") }}
                                 </DsButton>
                             </template>
                         </AuthorAbout>
@@ -62,7 +62,7 @@
                 <aside class="article__aside">
                     <div class="article__aside-inner">
                         <div class="article__panel">
-                            <span class="mono-micro article__panel-label">Actions</span>
+                            <span class="mono-micro article__panel-label">{{ $t("article.actions") }}</span>
                             <div class="article__actions">
                                 <DsButton
                                     v-for="link in anchorLinks"
@@ -78,7 +78,7 @@
                                     {{ link.label }}
                                 </DsButton>
                                 <DsButton variant="ghost" size="sm" icon="material-symbols:content-copy-outline-rounded" glyph="none" block @click="copyLink">
-                                    {{ copied ? "Copied" : "Copy link" }}
+                                    {{ copied ? $t("common.copyLinkDone") : $t("common.copyLink") }}
                                 </DsButton>
                             </div>
                         </div>
@@ -97,7 +97,7 @@
             <div class="article__related ds-matrix ds-bleed">
                 <div class="article__band">
                     <span class="mono-micro article__band-index">02</span>
-                    <span class="eyebrow">Related articles</span>
+                    <span class="eyebrow">{{ $t("article.related") }}</span>
                     <span class="article__rule" aria-hidden="true" />
                 </div>
 
@@ -110,13 +110,13 @@
         <section v-if="surround?.length" class="ds-container">
             <div class="article__steps ds-matrix ds-bleed">
                 <NuxtLink v-if="surround[0]" :to="surround[0].path" class="ds-cell ds-cell--interactive article__step" :class="!surround[1] && 'article__step--solo'">
-                    <span class="mono-micro article__step-label">Previous</span>
+                    <span class="mono-micro article__step-label">{{ $t("article.previous") }}</span>
                     <span class="article__step-title ds-strong">{{ surround[0].title }}</span>
                     <span class="mono-micro article__step-desc">{{ surround[0].description }}</span>
                 </NuxtLink>
 
                 <NuxtLink v-if="surround[1]" :to="surround[1].path" class="ds-cell ds-cell--interactive article__step article__step--next">
-                    <span class="mono-micro article__step-label">Next</span>
+                    <span class="mono-micro article__step-label">{{ $t("article.next") }}</span>
                     <span class="article__step-title ds-strong">{{ surround[1].title }}</span>
                     <span class="mono-micro article__step-desc">{{ surround[1].description }}</span>
                 </NuxtLink>
@@ -126,29 +126,64 @@
 </template>
 
 <script lang="ts" setup>
-import dayjs from "dayjs";
 import l from "lodash";
+import type { ArticlesEnCollectionItem, ArticlesItCollectionItem } from "@nuxt/content";
 import { appMeta } from "~/app.meta";
 
+type Article = ArticlesEnCollectionItem | ArticlesItCollectionItem;
+
 const route = useRoute();
+const localePath = useLocalePath();
+const { t, locale } = useI18n();
 const clipboard = useClipboard();
 const copied = ref(false);
 
-const { data } = await useAsyncData(route.path, () => queryCollection("articles").path(route.path).first());
+/* The collection and the content path both carry the language, because the
+   Italian articles live under /it and have Italian slugs. */
+const collection = computed(() => `articles_${locale.value}` as "articles_en" | "articles_it");
+const otherCollection = computed(() => `articles_${locale.value === "it" ? "en" : "it"}` as "articles_en" | "articles_it");
+const contentPath = computed(() => (locale.value === "it" ? `/it/articles/${String(route.params.slug)}` : `/articles/${String(route.params.slug)}`));
 
-const { data: links } = await useAsyncData(`linked-${route.path}`, async () => {
-    const res = await queryCollection("articles").where("path", "NOT LIKE", data.value?.path).all();
+const { data } = await useAsyncData(`article-${contentPath.value}`, () => queryCollection(collection.value).path(contentPath.value).first(), { watch: [locale] });
+
+if (!data.value) {
+    throw createError({ statusCode: 404, statusMessage: "Article not found", fatal: true });
+}
+
+/* The translation is found by key, not by slug: the two files are allowed to
+   share nothing but the pair they declare. */
+const { data: counterpart } = await useAsyncData(
+    `counterpart-${contentPath.value}`,
+    async () => {
+        if (!data.value) return null;
+        return (await queryCollection(otherCollection.value).where("translationKey", "=", data.value.translationKey).first()) as Article | null;
+    },
+    { watch: [locale] },
+);
+
+/* The nav switch reads the pair the middleware already resolved, so it lands on
+   the translation instead of the same slug in the other language. */
+useLocaleAlternates(() => ({
+    [locale.value]: contentPath.value,
+    [locale.value === "it" ? "en" : "it"]: counterpart.value?.path ?? localePath("/articles"),
+}));
+
+const { data: links } = await useAsyncData(`linked-${contentPath.value}`, async () => {
+    const res = await queryCollection(collection.value).where("path", "NOT LIKE", contentPath.value).all();
     return l.filter(l.orderBy(res, (a) => l.intersection(a.tags, data.value?.tags).length, "desc").slice(0, 4), (a) => l.intersection(a.tags, data.value?.tags).length > 0);
-});
+}, { watch: [locale] });
 
-const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
-    return queryCollectionItemSurroundings("articles", route.path, {
-        fields: ["description"],
-    });
-});
+const { data: surround } = await useAsyncData(
+    `surround-${contentPath.value}`,
+    () => queryCollectionItemSurroundings(collection.value, contentPath.value, { fields: ["description"] }),
+    { watch: [locale] },
+);
 
-const date = computed(() => dayjs(data.value?.date).format("DD MMM YYYY").toUpperCase());
-const readingTime = computed(() => (data.value?.meta as { readingTime?: { text?: string } } | undefined)?.readingTime?.text ?? "");
+const date = computed(() => (data.value ? formatArticleDate(data.value.date, locale.value) : ""));
+const readingTime = computed(() => {
+    const minutes = (data.value?.meta as { readingTime?: { minutes?: number } } | undefined)?.readingTime?.minutes;
+    return minutes ? t("article.readingTime", { minutes: Math.max(1, Math.round(minutes)) }) : "";
+});
 
 /* The related grid is two up from 768px, so an odd count needs one empty slot. */
 const relatedVoids = computed(() => (links.value?.length ?? 0) % 2);
@@ -202,12 +237,12 @@ const techs = computed(() =>
 const anchorLinks = computed(() => {
     const items: { label: string; to: string; icon: string; external?: boolean }[] = [];
     if (data.value?.youtube_tutorial) {
-        items.push({ label: "Watch the video", to: data.value.youtube_tutorial, icon: "ion:logo-youtube", external: true });
+        items.push({ label: t("article.watchVideo"), to: data.value.youtube_tutorial, icon: "ion:logo-youtube", external: true });
     }
     if (data.value?.github_repo) {
-        items.push({ label: "Open the repository", to: data.value.github_repo, icon: "mdi:github", external: true });
+        items.push({ label: t("article.openRepository"), to: data.value.github_repo, icon: "mdi:github", external: true });
     }
-    items.push({ label: "All articles", to: "/articles", icon: "material-symbols:archive-outline-rounded" });
+    items.push({ label: t("article.allArticles"), to: localePath("/articles"), icon: "material-symbols:archive-outline-rounded" });
 
     return items;
 });
@@ -226,11 +261,11 @@ function updateMeta() {
             itemListElement: [
                 {
                     name: "Home",
-                    item: "/",
+                    item: localePath("/"),
                 },
                 {
-                    name: "Articles",
-                    item: "/articles",
+                    name: t("nav.blog"),
+                    item: localePath("/articles"),
                 },
                 {
                     name: data.value?.title,
@@ -241,7 +276,7 @@ function updateMeta() {
             headline: data.value?.title,
             description: data.value?.description,
             image: data.value?.thumbnail,
-            datePublished: dayjs(data.value?.date, "YYYY-MM-DD").toDate().toString(),
+            datePublished: data.value?.date ? new Date(data.value.date).toISOString() : undefined,
             keywords: data.value?.tags,
             author: {
                 url: data.value?.author.url,
@@ -264,12 +299,12 @@ function updateMeta() {
     });
 
     defineOgImage("Default.takumi", {
-        title: data.value?.title ?? "Article",
+        title: data.value?.title ?? t("nav.blog"),
         subtitle: data.value?.description,
         media: data.value?.thumbnail,
-        eyebrow: `${appMeta.author.name} · Article`,
-        status: "Published",
-        footer: [data.value?.author?.name ?? appMeta.author.name, ...(data.value?.tags ?? []).slice(0, 2), "tratteo.it", "Read the post"],
+        eyebrow: `${appMeta.author.name} · ${t("article.archive")}`,
+        status: t("article.published"),
+        footer: [data.value?.author?.name ?? appMeta.author.name, ...(data.value?.tags ?? []).slice(0, 2), "tratteo.it", t("article.allArticles")],
     });
 }
 </script>

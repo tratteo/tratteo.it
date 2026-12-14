@@ -1,8 +1,9 @@
 ---
-title: "Create an addicting button for your Nuxt projects"
-headline: Web Dev
+title: "Crea un bottone accattivante per i tuoi progetti Nuxt"
+headline: Sviluppo Web
+translationKey: "sticky-button-in-nuxt"
 date: 2025-10-29
-description: Learn how to create a button with a very cool sticky microinteraction with Nuxt 4.
+description: Scopri come creare un bottone con una microinterazione sticky davvero niente male con Nuxt 4.
 tags: [nuxt, motion, ui/ux]
 author:
     name: Matteo Beltrame
@@ -15,7 +16,7 @@ techstack: [nuxt, typescript, css3]
 ---
 
 ::callout{icon="ri:target-fill" }
-We will create a `StickyElement` component that will enhance any other component with a very cool sticky microinteraction
+Creeremo un componente `StickyElement` che arricchirà qualsiasi altro componente con una microinterazione sticky davvero niente male
 ::div{class="flex justify-center"}
     ::sticky-element-mockup{self-center}
     ::
@@ -23,18 +24,18 @@ We will create a `StickyElement` component that will enhance any other component
 ::
 
 ::note
-This tutorial uses [Nuxt](https://nuxt.com/) as a web metaframework. However the code can be easily adapted to your preferred web framework.
+Questo tutorial usa [Nuxt](https://nuxt.com/) come metaframework web. Il codice però si adatta facilmente al framework che preferisci.
 ::
 
 
-## Installing the required dependencies
-To begin with, we need to install some deps. Specifically we are going to use [motion-v](https://motion.dev/docs/vue){target=\_blank} to handle the cool animation.
+## Installare le dipendenze necessarie
+Per iniziare dobbiamo installare un paio di dipendenze. In particolare useremo [motion-v](https://motion.dev/docs/vue){target=\_blank} per gestire l'animazione.
 
 ::callout{icon="logos-youtube-icon" to="https://youtu.be/CIemLLeImjE" target="_blank" }
-Check out the YouTube video in which we integrate `motion-v` in Nuxt for the first time.
+Dai un'occhiata al video su YouTube in cui integriamo `motion-v` in Nuxt per la prima volta.
 ::
 
-Install the dependency with your package manager:
+Installa la dipendenza con il tuo package manager:
 ::code-group
 
 ```bash [pnpm]
@@ -54,21 +55,21 @@ bun add motion-v
 ```
 ::
 
-Add it to your modules in your configuration:
+Aggiungila ai moduli nella tua configurazione:
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   modules: ["motion-v/nuxt"]
 })
 ```
-And now you are good to go.
+E ora sei pronto a partire.
 
-## Creating the component
+## Creare il componente
 
-To start with, create a new component called `StickyElement` inside your components folder. We will use this component to give any other component our cool sticky microinteraction.
+Per cominciare, crea un nuovo componente chiamato `StickyElement` dentro la tua cartella dei componenti. Useremo questo componente per dare a qualsiasi altro componente la nostra microinterazione sticky.
 
-### Setting up the callbacks
-The template section is going to be fairly easy, we are going to simply use a `motion.div`:
+### Preparare le callback
+La sezione template sarà piuttosto semplice, useremo soltanto un `motion.div`:
 
 ```vue [sticky_element.vue] 
 <template>
@@ -86,7 +87,7 @@ The template section is going to be fairly easy, we are going to simply use a `m
 import { frame, motion, type SpringOptions, useSpring } from "motion-v"; 
 </script>
 ```
-We are going to define the two functions `handlePointerEnter` and `handlePointerLeave` that we will use to set some defaults and track the dragging state. Define a boolean `ref`, update it in the two functions and add also a reference to our element:
+Definiremo le due funzioni `handlePointerEnter` e `handlePointerLeave` che useremo per impostare alcuni valori di default e tenere traccia dello stato di trascinamento. Dichiara un `ref` booleano, aggiornalo nelle due funzioni e aggiungi anche un riferimento al nostro elemento:
 
 ```vue [sticky_element.vue]
 <script lang="ts" setup>
@@ -103,7 +104,7 @@ function handlePointerLeave() {
 }
 </script>
 ```
-Now, whenever the mouse moves, we will need to check whether we are currently dragging the element and update the position accordingly. To do this we can hook into the mounted events and register our `handlePointerMove` handler:
+Ora, ogni volta che il mouse si muove, dovremo controllare se stiamo trascinando l'elemento e aggiornare di conseguenza la posizione. Per farlo possiamo agganciarci agli eventi di mount e registrare il nostro handler `handlePointerMove`:
 ```ts [sticky_element.vue] {10}
 function handlePointerMove(ev: PointerEvent) {
     // We will handle sticky position logic here
@@ -118,12 +119,12 @@ onUnmounted(() => {
     window.removeEventListener("pointermove", handlePointerMove);
 });
 ```
-Now let's start implementing the actual stickyness logic.
+Ora iniziamo a implementare la logica vera e propria della stickyness.
 
-### Implementing the logic
+### Implementare la logica
 
-We are going to use two _springs_ as animations in the two axis x and y.
-With motion, we can use the `useSpring` composable:
+Useremo due _springs_ come animazioni sui due assi x e y.
+Con motion possiamo usare il composable `useSpring`:
 ```ts [sticky_element.vue]
 
 // Define some props to customize the behaviour
@@ -136,7 +137,7 @@ const y = useSpring(0, props.spring);
 const x = useSpring(0, props.spring);
 ```
 
-Before we forget, whenever we stop dragging, let's reset the springs values:
+Prima che ce ne dimentichiamo, ogni volta che smettiamo di trascinare azzeriamo i valori delle spring:
 ```ts [sticky_element.vue]
 function handlePointerLeave() {
     x.set(0);
@@ -144,7 +145,7 @@ function handlePointerLeave() {
     dragging.value = false;
 }
 ```
-Now, inside the `handlePointerMove` function, we are going to implement the following logic:
+Ora, dentro la funzione `handlePointerMove`, implementiamo la logica seguente:
 ```ts [sticky_element.vue]
 function handlePointerMove(ev: PointerEvent) {
     if (!dragging.value) return;
@@ -163,24 +164,24 @@ function handlePointerMove(ev: PointerEvent) {
 }
 ```
 
-Inside the `frame.read` callback we are simply computing the vector pointing the mouse cursor starting from the center of the element. Then we are simply setting the spring target x and y.
+Dentro la callback di `frame.read` calcoliamo semplicemente il vettore che punta al cursore del mouse partendo dal centro dell'elemento. Poi impostiamo il target x e y delle spring.
 
 ::warning
-However you are going to see there is a slight problem: the element kind of weirdly jumps around when we move the mouse.
+Ti accorgerai però che c'è un piccolo problema: l'elemento salta in modo strano quando muoviamo il mouse.
 ::
 
-### Fixing our movement with math
+### Sistemare il movimento con la matematica
 
-This problem happens because each frame, we are updating the vector difference between the current position of the element and the mouse cursor, and since the element is moving itself, it just gets weird.
+Questo problema nasce perché a ogni frame aggiorniamo la differenza vettoriale tra la posizione attuale dell'elemento e il cursore del mouse e, dato che l'elemento si sta muovendo, il risultato diventa strano.
 
-To fix this, we can use a mathematical function that, given a value, it will _smoothly remap_ it to a smaller one. The perfect candidate is the $log(x)$.
-We are going to tweak it a little bit in such a way that it satisfies our requirements.
-1. We do not want to deal with infinite values so we move it $1$ on the $x$
-2. We want it to be symmetrical with respect to the $y$ axis, so let's use the power of 2
-3. The classical $log(x)$ is too "harsh" therefore we also multiply the $x$ by a constant value to reduce how steep it is (remember we are dealing with pixels)
-3. Finally we want to be able to adjust the _amplitude_, therefore we multiply by a constant $a$.
+Per risolverlo possiamo usare una funzione matematica che, dato un valore, lo _rimappa dolcemente_ su uno più piccolo. Il candidato perfetto è $log(x)$.
+La modificheremo un po' in modo che rispetti i nostri requisiti.
+1. Non vogliamo gestire valori infiniti, quindi spostiamo di $1$ sulla $x$
+2. La vogliamo simmetrica rispetto all'asse $y$, quindi usiamo la potenza di 2
+3. Il $log(x)$ classico è troppo "aggressivo", quindi moltiplichiamo la $x$ per una costante per ridurne la pendenza (ricorda che stiamo lavorando in pixel)
+3. Infine vogliamo poter regolare l'_ampiezza_, quindi moltiplichiamo per una costante $a$.
 
-The final result is the following:
+Il risultato finale è il seguente:
 
 $$
 f(x)=a \cdot log \bigg( \frac{x^2}{1000} + 1 \bigg)
@@ -190,10 +191,10 @@ $$
 
 
 ::tip
-To play around with mathematics you can use online graphical calculators such as [Geogebra](https://geogebra.org){target=\_blank}.
+Per giocare con la matematica puoi usare dei calcolatori grafici online come [Geogebra](https://geogebra.org){target=\_blank}.
 ::
 
-Let us translate this function to code and add it to our `handlePointerMove` handler:
+Traduciamo questa funzione in codice e aggiungiamola al nostro handler `handlePointerMove`:
 
 ```ts [sticky_element.vue] {13, 14}
 function asymptoteFun(val: number) {
@@ -216,29 +217,29 @@ function handlePointerMove(ev: PointerEvent) {
 }
 ```
 
-There is one last thing, as you can notice, inside our `asymptoteFun`, we multiplied by the sign of our value. This is because we do want the function to be symmetrical, but of course we want the element to move in the same direction as the mouse.
+Un'ultima cosa: come puoi notare, dentro `asymptoteFun` moltiplichiamo per il segno del valore. Questo perché vogliamo che la funzione sia simmetrica, ma ovviamente vogliamo anche che l'elemento si muova nella stessa direzione del mouse.
 
-## The final code
+## Il codice finale
 
-Putting everything togheter, you now have a very cool component that can be used to enhance any other component with a smooth microinteraction.
+Mettendo tutto insieme, ora hai un componente davvero niente male che puoi usare per arricchire qualsiasi altro componente con una microinterazione fluida.
 
 ::callout{icon="mdi:github" to="https://github.com/tratteo/nuxt_template" target="_blank"}
-Be sure to give a star to my **free Nuxt** template for other very cool components and implemented features.
+Ricordati di lasciare una stella al mio template **Nuxt gratuito** per altri componenti e funzionalità altrettanto interessanti.
 ::
 
 
 ::card-group
 ::card{icon="mdi:github" title="Free Nuxt 4 template" to="https://github.com/tratteo/nuxt_template" target="_blank" }
-A dashboard with multi-column layout.
+Una dashboard con layout a più colonne.
 ::
 
 ::card{icon="logos:youtube-icon" title="YouTube Tutorials" to="https://www.youtube.com/@matteo-beltrame" target="_blank" color="error" variant="solid"}
-I post cool stuff and tutorials on my YouTube channel!
+Pubblico cose interessanti e tutorial sul mio canale YouTube!
 ::
 
 ::
 
-Here is the final code, cheers!
+Ecco il codice finale, alla salute!
 
 ::code-collapse
 ```vue [sticky_element.vue]
@@ -306,7 +307,6 @@ function handlePointerLeave() {
 
 ```
 ::
-
 
 
 

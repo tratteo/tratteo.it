@@ -6,9 +6,9 @@
                     <DsSectionHead
                         as="h1"
                         index="01"
-                        eyebrow="Archive"
-                        :title="['An actually useful blog,', 'no yapping.']"
-                        lead="Tutorials, technical notes and the occasional deep dive. Everything here is something I actually built, so it comes with the mistakes included."
+                        :eyebrow="$t('blog.eyebrow')"
+                        :title="titleLines"
+                        :lead="$t('blog.lead')"
                     />
                 </div>
 
@@ -23,22 +23,22 @@
                         class="blog__search"
                         :ui="{ base: 'justify-between w-full', trailing: 'flex items-center gap-1' }"
                     >
-                        <span class="mono-micro blog__search-label">Search the archive</span>
+                        <span class="mono-micro blog__search-label">{{ $t("blog.search") }}</span>
                         <template #trailing>
                             <u-kbd variant="soft" value="CTRL" />
                             <u-kbd variant="soft" value="K" />
                         </template>
                     </UContentSearchButton>
 
-                    <span class="mono-micro blog__count">{{ String(articles?.length ?? 0).padStart(2, "0") }} entries</span>
+                    <span class="mono-micro blog__count">{{ $t("blog.count", { count: articles?.length ?? 0 }) }}</span>
                 </div>
 
                 <BlogPost v-for="(article, i) in articles" :key="article.path" :article="article" :index="i + 1" />
 
                 <div v-if="!articles?.length" class="blog__empty ds-cell">
-                    <span class="mono-micro blog__empty-label">No entries</span>
-                    <p class="blog__empty-text">Nothing published yet. I'm writing, not yapping: give me a minute.</p>
-                    <DsButton to="/" variant="ghost" size="sm" icon="material-symbols:north-rounded" glyph="none">Back home</DsButton>
+                    <span class="mono-micro blog__empty-label">{{ $t("blog.emptyLabel") }}</span>
+                    <p class="blog__empty-text">{{ $t("blog.emptyText") }}</p>
+                    <DsButton :to="localePath('/')" variant="ghost" size="sm" icon="material-symbols:north-rounded" glyph="none">{{ $t("blog.backHome") }}</DsButton>
                 </div>
 
                 <!-- Keeps the mesh closed where the last row is not full: one set
@@ -57,12 +57,29 @@
 </template>
 
 <script lang="ts" setup>
-const { data: articles } = await useAsyncData("articles-home", () => queryCollection("articles").order("date", "DESC").all());
-const { data: navigation } = await useAsyncData("navigation", () => queryCollectionNavigation("articles"));
-const { data: files } = useLazyAsyncData("search", () => queryCollectionSearchSections("articles"), {
-    server: false,
-});
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
+
+/* One collection per language, read through the locale that is rendering: the
+   English articles keep /articles, the Italian ones live under /it. */
+const collection = computed(() => `articles_${locale.value}` as "articles_en" | "articles_it");
+
+const { data: articles } = await useAsyncData(
+    `articles-${locale.value}`,
+    () => queryCollection(collection.value).order("date", "DESC").all(),
+    { watch: [locale] },
+);
+
+const { data: navigation } = await useAsyncData(`navigation-${locale.value}`, () => queryCollectionNavigation(collection.value), { watch: [locale] });
+
+const { data: files } = await useLazyAsyncData(
+    `search-${locale.value}`,
+    () => queryCollectionSearchSections(collection.value),
+    { server: false, watch: [locale] },
+);
+
 const query = ref("");
+const titleLines = useLocaleList("blog.title");
 
 /* The grid is two up from 768px and three up from 1280px, so an incomplete last
    row needs empty slots in both layouts to keep the seams closed. */
@@ -70,21 +87,17 @@ const voids2 = computed(() => (articles.value?.length ?? 0) % 2);
 const voids3 = computed(() => (3 - ((articles.value?.length ?? 0) % 3)) % 3);
 
 useSeoMeta({
-    title: "The safe spot for nerds and devs",
-    description: "Coding tutorials, tech news, projects of any kind and some occasional yapping.",
+    title: t("seo.articles.title"),
+    description: t("seo.articles.description"),
 });
-defineOgImage("Default.takumi", { subtitle: "Blog for nerds" });
+
+defineOgImage("Default.takumi", { subtitle: t("seo.ogSubtitle.articles") });
+
 useSchemaOrg([
     defineBreadcrumb({
         itemListElement: [
-            {
-                name: "Home",
-                item: "/",
-            },
-            {
-                name: "Articles",
-                item: "/articles",
-            },
+            { name: "Home", item: localePath("/") },
+            { name: t("nav.blog"), item: localePath("/articles") },
         ],
     }),
 ]);

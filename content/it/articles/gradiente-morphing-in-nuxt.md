@@ -1,8 +1,9 @@
 ---
-title: "Create an abstract morphing element for your landing pages"
-headline: Web Dev
+title: "Crea un elemento morphing astratto per le tue landing page"
+headline: Sviluppo Web
+translationKey: "morphing-gradient-in-nuxt"
 date: 2025-11-04
-description: Create and use this morphing gradient with microinteractions to elevate your landing pages to the next level.
+description: Crea e usa questo gradiente morphing con microinterazioni per portare le tue landing page al livello successivo.
 tags: [nuxt, motion, ui/ux]
 author:
     name: Matteo Beltrame
@@ -15,30 +16,30 @@ techstack: [nuxt, typescript, css3]
 ---
 
 ::callout{icon="ri:target-fill" }
-We will create a `MorphingGradient` component that will render a dynamic blob that automatically morphs and follows the mouse cursor with a very smooth microinteraction.
+Creeremo un componente `MorphingGradient` che renderizzerà una blob dinamica che si trasforma automaticamente e segue il cursore del mouse con una microinterazione molto fluida.
 ::div{class="flex justify-center"}
     ::morphing-gradient-mockup{self-center}
     ::
 ::
 
 ::tip
-Move the mouse cursor and the element will smoothly rotate towards it!
+Muovi il cursore del mouse e l'elemento ruoterà dolcemente verso di esso!
 ::
 ::
 
 ::note
-This tutorial uses [Nuxt](https://nuxt.com/) as a web metaframework. However the code can be easily adapted to your preferred web framework.
+Questo tutorial usa [Nuxt](https://nuxt.com/) come metaframework web. Il codice però si adatta facilmente al framework che preferisci.
 ::
 
 
-## Installing the required dependencies
-To begin with, we need to install some deps. Specifically we are going to use [motion-v](https://motion.dev/docs/vue){target=\_blank} to handle the cool animation.
+## Installare le dipendenze necessarie
+Per iniziare dobbiamo installare un paio di dipendenze. In particolare useremo [motion-v](https://motion.dev/docs/vue){target=\_blank} per gestire l'animazione.
 
 ::callout{icon="logos-youtube-icon" to="https://youtu.be/CIemLLeImjE" target="_blank" }
-Check out the YouTube video in which we integrate `motion-v` in Nuxt for the first time.
+Dai un'occhiata al video su YouTube in cui integriamo `motion-v` in Nuxt per la prima volta.
 ::
 
-Install the dependency with your package manager:
+Installa la dipendenza con il tuo package manager:
 ::code-group
 
 ```bash [pnpm]
@@ -58,21 +59,21 @@ bun add motion-v
 ```
 ::
 
-Add it to your modules in your configuration:
+Aggiungila ai moduli nella tua configurazione:
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   modules: ["motion-v/nuxt"]
 })
 ```
-And now you are good to go.
+E ora sei pronto a partire.
 
-## Creating the component
+## Creare il componente
 
-To start with, create a new component called `MoprhingGradient` inside your components folder. We will use this component to wrap the functionality of our morphing element.
+Per cominciare, crea un nuovo componente chiamato `MoprhingGradient` dentro la tua cartella dei componenti. Useremo questo componente per incapsulare la funzionalità del nostro elemento morphing.
 
-### Dynamically morphing the element
-We are going to create a function called `morph` that is going to run at random intervals. This function will morph the element changing its scale, border radius and setting the blur:
+### Trasformare dinamicamente l'elemento
+Creeremo una funzione chiamata `morph` che verrà eseguita a intervalli casuali. Questa funzione trasformerà l'elemento cambiandone la scala, il border radius e impostando il blur:
 
 ```vue [morphing_gradient.vue] 
 <script lang="ts" setup>
@@ -132,20 +133,20 @@ function randomBorderRadius(): string {
 ```
 
 ::tip
-Remember: when accessing a template ref of a motion element, you need to access the `$el` property to access the actual element.
+Ricorda: quando accedi a un template ref di un elemento motion, devi accedere alla proprietà `$el` per ottenere l'elemento reale.
 ::
 
-The code might seem already pretty long, but really the two functions `randomScale` and `randomBorderRadius` are simply returning long css strings with random values. 
+Il codice potrebbe sembrare già piuttosto lungo, ma in realtà le due funzioni `randomScale` e `randomBorderRadius` restituiscono semplicemente delle stringhe css lunghe con valori casuali. 
 
-Inside the `morph` function we are scheduling the next execution by waiting some random time. You can edit this value to make the gradient morph more or less frequently.
+Dentro la funzione `morph` pianifichiamo l'esecuzione successiva aspettando un tempo casuale. Puoi modificare questo valore per far trasformare il gradiente più o meno spesso.
 
-You can change how the scale and the border radius are selected to change the morphing effect of the element.
+Puoi cambiare il modo in cui vengono scelti scala e border radius per modificare l'effetto morphing dell'elemento.
 ::note
-The `remap` function is a simple utility funcion that given a value and its current domain, remaps it uniformally into the new domain.
+La funzione `remap` è una semplice utility che, dato un valore e il suo dominio attuale, lo rimappa in modo uniforme nel nuovo dominio.
 ::
 
-### Creating the HTML
-Our template is going to be very simple, we are basically going to wrap a `motion.div` element and style it with some css:
+### Creare l'HTML
+Il nostro template sarà molto semplice, sostanzialmente avvolgeremo un elemento `motion.div` e lo stileremo con un po' di css:
 ```vue [morphing_gradient.vue] 
 <template>
     <div 
@@ -180,11 +181,11 @@ Our template is going to be very simple, we are basically going to wrap a `motio
 </style>
 ```
 
-At this point, you should have your element correctly morphing automatically.
+A questo punto dovresti avere il tuo elemento che si trasforma correttamente in automatico.
 
-### Rotating our element towards the mouse
+### Ruotare l'elemento verso il mouse
 
-Since we want our element to look at our mouse position, to begin with, let us hook into the `mousemove` event:
+Dato che vogliamo che il nostro elemento guardi verso la posizione del mouse, per cominciare agganciamoci all'evento `mousemove`:
 
 
 ```vue [morphing_gradient.vue] 
@@ -202,7 +203,7 @@ function mouseMove(ev: MouseEvent) {}
 
 </script>
 ```
-Then we can code the `mouseMove` function to set our `ref` variable and rotate the element by setting the rotation field on the `:animate` property of the `motion.div`:
+Poi possiamo scrivere la funzione `mouseMove` per impostare la nostra variabile `ref` e ruotare l'elemento impostando il campo rotation nella proprietà `:animate` del `motion.div`:
 ```vue [morphing_gradient.vue] {8}
 <template>
     <div 
@@ -230,17 +231,17 @@ function mouseMove(ev: MouseEvent) {
 ```
 
 
-Now our element is rotating towards the mouse but there is a weird problem.
+Ora il nostro elemento ruota verso il mouse, ma c'è un problema strano.
 
 ::warning
-Whenever we rotate around the element more than 180°, the element starts rotating the other way around. This is because the angle becomes negative when we rotate more than $\pi/2$.
+Ogni volta che ruotiamo attorno all'elemento di più di 180°, l'elemento inizia a ruotare nel verso opposto. Succede perché l'angolo diventa negativo quando ruotiamo di più di $\pi/2$.
 ::
 
-### Smoothing the rotation
+### Raddolcire la rotazione
 
-To fix this, we can create a very simple function called `getSmoothAngle` that will use some `ref` variables to keep track of the previous angle and the total rotation count. 
+Per risolvere, possiamo creare una funzione molto semplice chiamata `getSmoothAngle` che userà alcune variabili `ref` per tenere traccia dell'angolo precedente e del conteggio totale delle rotazioni. 
 
-We then use this function inside our `mouseMove` callback to set the smooth angle:
+Poi usiamo questa funzione dentro la callback `mouseMove` per impostare l'angolo smussato:
 
 ```vue [morphing_gradient.vue] {23} 
 <script lang="ts" setup>
@@ -271,30 +272,30 @@ function mouseMove(ev: MouseEvent) {
 ```
 
 
-## The final code
+## Il codice finale
 
-Putting everything togheter, you now have a very cool component that can be used in landing pages.
+Mettendo tutto insieme, ora hai un componente davvero niente male che puoi usare nelle tue landing page.
 
 ::tip
-Change the code as you want to better fit your brand and needs!
+Modifica il codice come vuoi per adattarlo meglio al tuo brand e alle tue esigenze!
 ::
 
 ::callout{icon="mdi:github" to="https://github.com/tratteo/nuxt_template" target="_blank"}
-Be sure to give a star to my **free Nuxt** template for other very cool components and implemented features.
+Ricordati di lasciare una stella al mio template **Nuxt gratuito** per altri componenti e funzionalità altrettanto interessanti.
 ::
 
 
 ::card-group
 ::card{icon="mdi:github" title="Free Nuxt 4 template" to="https://github.com/tratteo/nuxt_template" target="_blank" }
-A dashboard with multi-column layout.
+Una dashboard con layout a più colonne.
 ::
 
 ::card{icon="logos:youtube-icon" title="YouTube Tutorials" to="https://www.youtube.com/@matteo-beltrame" target="_blank" color="error" variant="solid"}
-I post cool stuff and tutorials on my YouTube channel!
+Pubblico cose interessanti e tutorial sul mio canale YouTube!
 ::
 ::
 
-Here is the final component code. Enjoy!
+Ecco il codice finale del componente. Buon divertimento!
 
 ::code-collapse
 ```vue [morphing_gradient.vue]

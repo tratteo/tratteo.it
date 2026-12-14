@@ -1,6 +1,7 @@
 ---
 title: "How to create an Universal Pin Driver for ESP32 Dev boards"
 headline: IoT
+translationKey: "universal-pin-driver-esp32"
 date: 2025-11-03
 description: "Learn how to create an universal slave pin driver for your ESP32 Dev boards: flash once, run anything"
 tags: [driver, iot, esp32]

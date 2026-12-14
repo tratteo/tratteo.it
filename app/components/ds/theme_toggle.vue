@@ -1,38 +1,32 @@
 <template>
     <button class="ds-toggle" type="button" :aria-label="label" :title="label" @click="toggle">
-        <ClientOnly>
-            <AnimatePresence mode="wait" :initial="false">
-                <motion.span
-                    :key="isDark ? 'dark' : 'light'"
-                    class="flex items-center justify-center"
-                    :initial="{ rotate: -80, opacity: 0, scale: 0.5 }"
-                    :animate="{ rotate: 0, opacity: 1, scale: 1 }"
-                    :exit="{ rotate: 80, opacity: 0, scale: 0.5 }"
-                    :transition="{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }"
-                >
-                    <u-icon :name="isDark ? 'material-symbols:dark-mode-rounded' : 'material-symbols:light-mode-rounded'" class="size-[1.15rem]" />
-                </motion.span>
-            </AnimatePresence>
-            <template #fallback>
-                <span class="flex items-center justify-center opacity-0"><u-icon :name="'material-symbols:dark-mode-rounded'" class="size-[1.15rem]" /></span>
-            </template>
-        </ClientOnly>
+        <span class="ds-toggle__icon ds-toggle__icon--dark">
+            <u-icon name="material-symbols:dark-mode-rounded" class="size-[1.15rem]" />
+        </span>
+        <span class="ds-toggle__icon ds-toggle__icon--light">
+            <u-icon name="material-symbols:light-mode-rounded" class="size-[1.15rem]" />
+        </span>
     </button>
 </template>
 
 <script lang="ts" setup>
-import { AnimatePresence, motion } from "motion-v";
-
 interface ViewTransitionDocument extends Document {
     startViewTransition?: (callback: () => void | Promise<void>) => unknown;
 }
 
+/**
+ * Both icons are always rendered and CSS picks the one for the active theme,
+ * because the theme is a class on <html>. No ClientOnly and no presence
+ * animation means the server markup and the first client render are identical,
+ * which is what removes the hydration mismatch the old version logged on every
+ * page.
+ */
 const colorMode = useColorMode();
-const mounted = useMounted();
 const prefersReduced = usePreferredReducedMotion();
+const { t } = useI18n();
 
-const isDark = computed(() => (mounted.value ? colorMode.value === "dark" : false));
-const label = computed(() => (isDark.value ? "Switch to light mode" : "Switch to dark mode"));
+const isDark = computed(() => colorMode.value === "dark");
+const label = computed(() => (isDark.value ? t("common.switchThemeLight") : t("common.switchThemeDark")));
 
 function toggle() {
     const next = colorMode.value === "dark" ? "light" : "dark";
@@ -55,8 +49,8 @@ function toggle() {
 <style lang="css" scoped>
 @reference "~/assets/css/main.css";
 
-/* Square icon control, same frame language as the badges. */
 .ds-toggle {
+    position: relative;
     display: flex;
     width: 2.25rem;
     height: 2.25rem;
@@ -68,6 +62,7 @@ function toggle() {
     background: var(--ds-surface-1);
     color: var(--ds-text-muted);
     cursor: pointer;
+    overflow: hidden;
     transition:
         background-color var(--ds-quick) var(--ds-ease-out),
         border-color var(--ds-quick) var(--ds-ease-out),
@@ -78,5 +73,36 @@ function toggle() {
     color: var(--ds-text);
     border-color: var(--ds-line-strong);
     background: var(--ds-surface-2);
+}
+
+/* One icon faces out of the square and the other rotates in, the same hand-off
+   the rest of the site uses; the theme class alone decides which is which. */
+.ds-toggle__icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        opacity 0.25s var(--ds-ease),
+        transform 0.35s var(--ds-ease);
+}
+
+html.dark .ds-toggle__icon--light,
+html:not(.dark) .ds-toggle__icon--dark {
+    opacity: 0;
+    transform: rotate(80deg) scale(0.5);
+}
+
+html.dark .ds-toggle__icon--dark,
+html:not(.dark) .ds-toggle__icon--light {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ds-toggle__icon {
+        transition: opacity 0.001ms;
+    }
 }
 </style>

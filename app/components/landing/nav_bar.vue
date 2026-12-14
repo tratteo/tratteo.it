@@ -2,28 +2,29 @@
     <header class="nav" :class="!pinned && 'nav--static'" :data-scrolled="scrolled || undefined" :data-open="open || undefined">
         <div class="nav__bar ds-container">
             <div class="nav__row">
-                <NuxtLink to="/" class="nav__brand" aria-label="Matteo Beltrame, home">
+                <NuxtLink :to="localePath('/')" class="nav__brand" :aria-label="$t('nav.home')">
                     <img src="/trat.jpg" alt="" width="32" height="32" class="nav__avatar" />
                 </NuxtLink>
 
-                <nav class="nav__links" aria-label="Primary">
+                <nav class="nav__links" :aria-label="$t('nav.primary')">
                     <NuxtLink
                         v-for="item in nav"
                         :key="item.href"
-                        :to="item.href"
+                        :to="localePath(item.href)"
                         class="nav__link"
-                        :class="active === sectionOf(item.href) && 'is-active'"
-                        :aria-current="active === sectionOf(item.href) ? 'true' : undefined"
+                        :class="isActive(item) && 'is-active'"
+                        :aria-current="isActive(item) ? 'true' : undefined"
                     >
-                        {{ item.label }}
+                        {{ $t(item.labelKey) }}
                     </NuxtLink>
                 </nav>
 
                 <div class="nav__actions">
-                    <NuxtLink to="/articles" class="nav__link nav__link--soft" :class="route.path.startsWith('/articles') && 'is-active'">Blog</NuxtLink>
+                    <NuxtLink to="/articles" class="nav__link nav__link--soft" :class="route.path.includes('/articles') && 'is-active'">{{ $t("nav.blog") }}</NuxtLink>
+                    <span class="nav__lang"><DsLanguageSwitch /></span>
                     <DsThemeToggle />
-                    <DsButton size="sm" :to="`mailto:${email}`" icon="material-symbols:arrow-outward-rounded" class="nav__cta">Get in touch</DsButton>
-                    <button class="nav__burger" type="button" :aria-expanded="open" aria-label="Open menu" @click="open = !open">
+                    <DsButton size="sm" :to="`mailto:${email}`" icon="material-symbols:arrow-outward-rounded" class="nav__cta">{{ $t("nav.cta") }}</DsButton>
+                    <button class="nav__burger" type="button" :aria-expanded="open" :aria-label="$t('nav.openMenu')" @click="open = !open">
                         <span /><span /><span />
                     </button>
                 </div>
@@ -46,30 +47,31 @@
                     animate="open"
                     exit="closed"
                 >
-                <motion.nav class="nav__overlay-list ds-container" aria-label="Mobile" :variants="listVariants" initial="closed" animate="open" exit="closed">
+                <motion.nav class="nav__overlay-list ds-container" :aria-label="$t('nav.mobile')" :variants="listVariants" initial="closed" animate="open" exit="closed">
                     <motion.a
                         v-for="(item, i) in nav"
                         :key="item.href"
-                        :href="item.href"
+                        :href="localePath(item.href)"
                         class="nav__overlay-link"
                         :variants="itemVariants"
                         @click="open = false"
                     >
                         <span class="nav__overlay-index mono-micro">{{ String(i + 1).padStart(2, "0") }}</span>
-                        <span class="nav__overlay-label">{{ item.label }}</span>
+                        <span class="nav__overlay-label">{{ $t(item.labelKey) }}</span>
                         <u-icon name="material-symbols:arrow-outward-rounded" class="size-5 opacity-40" />
                     </motion.a>
                 </motion.nav>
                 <motion.div class="nav__overlay-foot ds-container" :variants="itemVariants" initial="closed" animate="open" exit="closed">
                     <NuxtLink to="/articles" class="nav__overlay-link nav__overlay-link--sm" @click="open = false">
-                        <span class="nav__overlay-label">Blog</span>
+                        <span class="nav__overlay-label">{{ $t("nav.blog") }}</span>
                         <u-icon name="material-symbols:arrow-outward-rounded" class="size-4 opacity-40" />
                     </NuxtLink>
                     <NuxtLink to="/minecraft-mods" class="nav__overlay-link nav__overlay-link--sm" @click="open = false">
-                        <span class="nav__overlay-label">Minecraft mods</span>
+                        <span class="nav__overlay-label">{{ $t("nav.mods") }}</span>
                         <u-icon name="material-symbols:arrow-outward-rounded" class="size-4 opacity-40" />
                     </NuxtLink>
-                    <DsButton size="sm" :to="`mailto:${email}`" icon="material-symbols:arrow-outward-rounded">Get in touch</DsButton>
+                    <DsLanguageSwitch />
+                    <DsButton size="sm" :to="`mailto:${email}`" icon="material-symbols:arrow-outward-rounded">{{ $t("nav.cta") }}</DsButton>
                 </motion.div>
             </motion.div>
             </AnimatePresence>
@@ -80,19 +82,25 @@
 <script lang="ts" setup>
 import { AnimatePresence, motion } from "motion-v";
 
-import { nav } from "~/data/landing";
+import { nav, navSectionIds, type NavItem } from "~/data/landing";
 import { appMeta } from "~/app.meta";
 
 const email = appMeta.author.email;
 const route = useRoute();
+const localePath = useLocalePath();
 const open = ref(false);
 const { y: scrollY } = useWindowScroll();
 const scrolled = computed(() => scrollY.value > 24);
 
 /* Section links are absolute so the same strip works on every page: the hash
-   resolves in place on the landing, and navigates home from anywhere else. */
-const sectionOf = (href: string) => href.split("#")[1] ?? "";
-const active = useSectionSpy(nav.map((item) => sectionOf(item.href)));
+   resolves in place on the landing, and navigates home from anywhere else.
+   Items that own a route are matched on the path instead of the scroll spy. */
+const active = useSectionSpy(navSectionIds);
+
+function isActive(item: NavItem): boolean {
+    if (item.match) return route.path.startsWith(localePath(item.match));
+    return Boolean(item.section) && active.value === item.section;
+}
 
 /* On an article the bar is only at the top: the right panel already carries
    in-page navigation, so a pinned strip would just sit over the reading. */
@@ -213,7 +221,8 @@ onUnmounted(() => {
 /* Both the Blog link and the CTA are desktop only: below 1024px they live in
    the overlay instead, so the strip stays one row. */
 .nav__link--soft,
-.nav__cta {
+.nav__cta,
+.nav__lang {
     display: none;
 }
 
@@ -321,6 +330,9 @@ onUnmounted(() => {
     }
     .nav__link--soft {
         display: inline-flex;
+    }
+    .nav__lang {
+        display: block;
     }
     .nav__cta {
         display: inline-flex;

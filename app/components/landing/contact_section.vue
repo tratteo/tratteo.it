@@ -3,18 +3,18 @@
         <div class="contact__grid ds-matrix ds-bleed">
             <div class="ds-head-row contact__head">
                 <span class="mono-micro contact__index">07</span>
-                <span class="eyebrow">{{ contact.eyebrow }}</span>
+                <span class="eyebrow">{{ $t("contact.eyebrow") }}</span>
                 <span class="contact__rule" aria-hidden="true" />
             </div>
 
             <div class="contact__title-cell">
                 <h2 class="display-2xl contact__title">
-                    <span v-for="line in contact.title" :key="line" class="contact__line">{{ line }}</span>
+                    <span v-for="line in titleLines" :key="line" class="contact__line">{{ line }}</span>
                 </h2>
             </div>
 
             <div class="contact__lead-cell">
-                <p class="lead contact__lead">{{ contact.lead }}</p>
+                <p class="lead contact__lead">{{ $t("contact.lead") }}</p>
             </div>
 
             <!-- Reach: a live wireframe globe, standing in for the old "working
@@ -26,12 +26,12 @@
                         <span class="contact__globe-mark ds-crosshair" aria-hidden="true" />
                     </div>
                     <div class="contact__coords">
-                        <span class="mono-micro contact__coords-label">Coordinates</span>
+                        <span class="mono-micro contact__coords-label">{{ $t("contact.coordinates") }}</span>
                         <span class="contact__location">
                             <u-icon name="twemoji:flag-italy" class="contact__flag" />
-                            {{ contact.location }}
+                            {{ $t("contact.location") }}
                         </span>
-                        <span class="mono-micro contact__coords-read">42.5° N · 12.5° E · CET · Remote first</span>
+                        <span class="mono-micro contact__coords-read">{{ $t("contact.readout") }}</span>
                     </div>
                 </div>
             </div>
@@ -39,7 +39,7 @@
             <div class="contact__action-cell">
                 <div class="contact__action">
                     <DsMagnetic :strength="0.18" :max="16">
-                        <a :href="contact.primaryCta.href" class="contact__email" :aria-label="`Email me at ${contact.email}`">
+                        <a :href="contact.primaryHref" class="contact__email" :aria-label="`${$t('common.emailMe')} · ${contact.email}`">
                             <span class="contact__email-text ds-strong">{{ contact.email }}</span>
                             <span class="contact__email-icon">
                                 <u-icon name="material-symbols:arrow-outward-rounded" class="size-5" />
@@ -75,6 +75,7 @@ import sources from "~/data/sources.json";
 import { contact } from "~/data/landing";
 
 const socials = sources.socials ?? [];
+const titleLines = useLocaleList("contact.title");
 </script>
 
 <style lang="css" scoped>

@@ -6,21 +6,21 @@
                 <div class="mods__copy-inner">
                     <div class="mods__label">
                         <span class="mono-micro mods__index">05</span>
-                        <span class="eyebrow">{{ mods.label }}</span>
+                        <span class="eyebrow">{{ $t("mods.label") }}</span>
                     </div>
-                    <h3 class="display-md mods__title">{{ mods.title }}</h3>
-                    <p class="mods__desc">{{ mods.description }}</p>
+                    <h3 class="display-md mods__title">{{ $t("mods.title") }}</h3>
+                    <p class="mods__desc">{{ $t("mods.description") }}</p>
                 </div>
             </div>
 
             <div class="mods__cell mods__stat">
                 <span class="mods__stat-value">{{ mods.downloads }}</span>
-                <span class="mono-micro mods__stat-label">{{ mods.downloadLabel }}</span>
-                <DsBadge tone="ok" class="mods__stat-badge">{{ mods.modCount }} mods live</DsBadge>
+                <span class="mono-micro mods__stat-label">{{ $t("mods.downloadLabel") }}</span>
+                <DsBadge tone="ok" class="mods__stat-badge">{{ $t("mods.badge", { count: mods.modCount }) }}</DsBadge>
             </div>
 
             <div class="mods__cell mods__actions">
-                <DsButton :to="mods.href" icon="material-symbols:arrow-outward-rounded">Browse the mods</DsButton>
+                <DsButton :to="localePath(mods.href)" icon="material-symbols:arrow-outward-rounded">{{ $t("mods.browse") }}</DsButton>
                 <a :href="projects.mods.github" target="_blank" rel="noopener noreferrer" class="mods__ghost mono-micro">
                     <u-icon name="mdi:github" class="size-3.5" />
                     github.com/trat-mods
@@ -36,6 +36,8 @@
 <script lang="ts" setup>
 import projects from "~/data/projects.json";
 import { mods } from "~/data/landing";
+
+const localePath = useLocalePath();
 </script>
 
 <style lang="css" scoped>

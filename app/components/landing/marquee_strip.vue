@@ -2,7 +2,7 @@
     <section class="strip ds-container">
         <div class="strip__viewport ds-bleed">
             <DsMarquee :duration="38" :gap="2.6">
-                <span v-for="word in about.marqueeWords" :key="word" class="strip__item">
+                <span v-for="word in words" :key="word" class="strip__item">
                     <span class="strip__word">{{ word }}</span>
                     <span class="strip__mark" />
                 </span>
@@ -12,7 +12,7 @@
 </template>
 
 <script lang="ts" setup>
-import { about } from "~/data/landing";
+const words = useLocaleList("about.marquee");
 </script>
 
 <style lang="css" scoped>

@@ -1,6 +1,7 @@
 ---
 title: "How to set a custom domain in Firebase Auth"
 headline: Web Dev
+translationKey: "custom-domain-firebase-auth"
 date: 2026-01-27
 description: Learn how to use a custom domain in your Firebase app in simple steps.
 tags: [backend, firebase]

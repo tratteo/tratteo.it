@@ -4,15 +4,22 @@
             <DsSectionHead
                 class="ds-head-row"
                 index="01"
-                eyebrow="What I actually do"
-                :title="['Eight ways', 'I can help you ship.']"
-                lead="Whether you're starting from a blank page or a codebase that's gotten away from you, there's a lane here. And if yours isn't listed, that's what the email address is for."
+                :eyebrow="$t('services.eyebrow')"
+                :title="titleLines"
+                :lead="$t('services.lead')"
             />
 
-            <!-- The cell is static: only the words inside it enter. -->
+            <!-- The cell is static: only the words inside it enter. A lane with
+                 its own page becomes the link, so the grid stays the map it is.
+                 NuxtLink is imported, not named as a string: a dynamic
+                 component only resolves registered components, and NuxtLink is
+                 auto-imported per template, so the string renders a dead
+                 <NuxtLink> element with no href. -->
             <DsCell
                 v-for="(service, i) in services"
-                :key="service.title"
+                :key="service.id"
+                :as="service.href ? NuxtLink : 'div'"
+                :to="service.href ? localePath(service.href) : undefined"
                 interactive
                 padding="md"
                 :index="`[${String(i + 1).padStart(2, '0')}]`"
@@ -23,20 +30,30 @@
                 </div>
 
                 <div class="services__copy">
-                    <h3 class="services__title">{{ service.title }}</h3>
-                    <p class="services__desc">{{ service.description }}</p>
+                    <h3 class="services__title">{{ $t(`services.items.${service.id}.title`) }}</h3>
+                    <p class="services__desc">{{ $t(`services.items.${service.id}.description`) }}</p>
                 </div>
 
                 <div class="services__tags">
                     <span v-for="tag in service.tags" :key="tag" class="services__tag mono-micro">{{ tag }}</span>
                 </div>
+
+                <span v-if="service.href" class="services__more mono-micro">
+                    {{ $t(`services.items.${service.id}.cta`) }}
+                    <u-icon name="material-symbols:arrow-outward-rounded" class="size-3" />
+                </span>
             </DsCell>
         </div>
     </section>
 </template>
 
 <script lang="ts" setup>
+import NuxtLink from "#app/components/nuxt-link";
+
 import { services } from "~/data/landing";
+
+const localePath = useLocalePath();
+const titleLines = useLocaleList("services.title");
 </script>
 
 <style lang="css" scoped>
@@ -100,6 +117,15 @@ import { services } from "~/data/landing";
     border: var(--ds-hair) solid var(--ds-line);
     border-radius: var(--ds-r-control);
     color: var(--ds-text-dim);
+}
+
+/* The lane with a page says so on its floor, aligned with the tags. */
+.services__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-top: 0.55rem;
+    color: var(--ds-text);
 }
 
 @media (min-width: 640px) {

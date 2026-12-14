@@ -15,7 +15,7 @@ export const appMeta: AppMeta = {
     author: {
         name: "Matteo Beltrame",
         url: "https://tratteo.it",
-        image: "/favicon.svg",
+        image: "/web-app-manifest-512x512.png",
         email: "bltmtt@gmail.com",
         description: "Computer Scientist, Solopreneur in the making: I kicked myself out of the job world to become the boss of myself",
     },

@@ -1,6 +1,7 @@
 ---
 title: "How to display LateX math formulas in Nuxt Content"
 headline: Web Dev
+translationKey: "latex-in-nuxt-content"
 date: 2025-10-31
 description: Learn how to aesthetically display math formulas using LateX synthax inside your documents with Nuxt Content, Remark and Rehype.
 tags: [nuxt, ui]

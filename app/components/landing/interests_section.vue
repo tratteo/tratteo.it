@@ -4,23 +4,23 @@
             <DsSectionHead
                 class="ds-head-row"
                 index="04"
-                eyebrow="Off screen"
-                :title="['Half of me', 'happens outside.']"
-                lead="The best debugging sessions happen at 30 metres down, halfway up a wall, or an hour into a climb. Sports keep the head clear for the problems that actually need it."
+                :eyebrow="$t('interests.eyebrow')"
+                :title="interestsTitle"
+                :lead="$t('interests.lead')"
             />
 
             <div class="interests__term">
-                <DsCmdWidget :lines="shellLines" prompt="whoami" :label="`Shell ready · ${interests.length} interests indexed`" />
+                <DsCmdWidget :lines="shellLines" :prompt="$t('interests.prompt')" :label="$t('interests.label', { count: interests.length })" />
             </div>
-            <figure v-for="(interest, i) in interests" :key="interest.name" class="interest">
+            <figure v-for="(interest, i) in interests" :key="interest.id" class="interest">
                 <div class="interest__media">
-                    <img :src="interest.image" :alt="interest.name" class="interest__img" loading="lazy" />
+                    <img :src="interest.image" :alt="$t(`interests.items.${interest.id}.name`)" class="interest__img" loading="lazy" />
                 </div>
                 <figcaption class="interest__cap">
                     <span class="mono-micro interest__index">[{{ String(i + 1).padStart(2, "0") }}]</span>
                     <div class="interest__text">
-                        <span class="interest__name">{{ interest.name }}</span>
-                        <span class="interest__note">{{ interest.note }}</span>
+                        <span class="interest__name">{{ $t(`interests.items.${interest.id}.name`) }}</span>
+                        <span class="interest__note">{{ $t(`interests.items.${interest.id}.note`) }}</span>
                     </div>
                 </figcaption>
             </figure>
@@ -34,9 +34,12 @@
 <script lang="ts" setup>
 import { interests } from "~/data/landing";
 
+const { t } = useI18n();
+const interestsTitle = useLocaleList("interests.title");
+
 /* The shell session reads the same source as the tiles, so the two can never
    drift apart. */
-const shellLines = interests.map((interest) => `${interest.name}: ${interest.note}`);
+const shellLines = computed(() => interests.map((interest) => `${t(`interests.items.${interest.id}.name`)}: ${t(`interests.items.${interest.id}.note`)}`));
 </script>
 
 <style lang="css" scoped>

@@ -7,13 +7,13 @@
                     <DsSectionHead
                         as="h1"
                         index="01"
-                        eyebrow="Off the clock"
-                        :title="['Yeah, I also', 'mod Minecraft.']"
-                        lead="Five mods I wrote and still maintain, most of them small quality-of-life fixes for problems the vanilla game never solved. All free, all open source."
+                        :eyebrow="$t('modsPage.eyebrow')"
+                        :title="pageTitle"
+                        :lead="$t('modsPage.lead')"
                     />
 
                     <div class="mods__actions">
-                        <DsButton to="#mods" icon="material-symbols:south-rounded" glyph="down">Browse the mods</DsButton>
+                        <DsButton to="#mods" icon="material-symbols:south-rounded" glyph="down">{{ $t("modsPage.browse") }}</DsButton>
                         <a :href="github" target="_blank" rel="noopener noreferrer" class="mods__ghost mono-micro">
                             <u-icon name="mdi:github" class="size-3.5" />
                             github.com/trat-mods
@@ -23,20 +23,20 @@
 
                 <div class="mods__stats ds-matrix ds-matrix--inset">
                     <div class="mods__stat">
-                        <span class="mono-micro mods__stat-label">[01] {{ mods.downloadLabel }}</span>
+                        <span class="mono-micro mods__stat-label">[01] {{ $t("modsPage.stats.downloads") }}</span>
                         <span class="mods__stat-value">{{ mods.downloads }}</span>
-                        <DsBadge tone="ok" class="mods__stat-badge">Live</DsBadge>
+                        <DsBadge tone="ok" class="mods__stat-badge">{{ $t("modsPage.badges.live") }}</DsBadge>
                     </div>
                     <div class="mods__stat">
-                        <span class="mono-micro mods__stat-label">[02] Published mods</span>
+                        <span class="mono-micro mods__stat-label">[02] {{ $t("modsPage.stats.published") }}</span>
                         <span class="mods__stat-value">{{ String(modList.length).padStart(2, "0") }}</span>
-                        <DsBadge tone="ok" class="mods__stat-badge">Maintained</DsBadge>
+                        <DsBadge tone="ok" class="mods__stat-badge">{{ $t("modsPage.badges.maintained") }}</DsBadge>
                     </div>
                     <div class="mods__stat">
-                        <span class="mono-micro mods__stat-label">[03] Loaders</span>
+                        <span class="mono-micro mods__stat-label">[03] {{ $t("modsPage.stats.loaders") }}</span>
                         <span class="mods__stat-value">{{ String(loaders.length).padStart(2, "0") }}</span>
                         <span class="mono-micro mods__stat-note">{{ loaders.join(" · ") }}</span>
-                        <DsBadge tone="ok" class="mods__stat-badge">Supported</DsBadge>
+                        <DsBadge tone="ok" class="mods__stat-badge">{{ $t("modsPage.badges.supported") }}</DsBadge>
                     </div>
                 </div>
 
@@ -45,7 +45,7 @@
                 <div class="mods__plate">
                     <img src="/thumbnails/minecraft.webp" alt="" aria-hidden="true" class="mods__plate-img" loading="lazy" />
                     <img src="/icons/steve.png" alt="" aria-hidden="true" class="mods__steve" loading="lazy" />
-                    <span class="mono-micro mods__plate-read">Gameplay plate · Java Edition</span>
+                    <span class="mono-micro mods__plate-read">{{ $t("modsPage.plate") }}</span>
                 </div>
             </div>
         </section>
@@ -55,9 +55,9 @@
             <div id="mods" class="mods__list ds-matrix ds-bleed">
                 <div class="mods__band">
                     <span class="mono-micro mods__band-index">02</span>
-                    <span class="eyebrow">The mods</span>
+                    <span class="eyebrow">{{ $t("modsPage.list") }}</span>
                     <span class="mods__rule" aria-hidden="true" />
-                    <span class="mono-micro mods__band-read">{{ String(modList.length).padStart(2, "0") }} entries</span>
+                    <span class="mono-micro mods__band-read">{{ $t("modsPage.entries", { count: modList.length }) }}</span>
                 </div>
 
                 <div v-for="(mod, i) in modList" :key="mod.title" class="mod">
@@ -70,10 +70,10 @@
                             <a :href="mod.url" target="_blank" rel="noopener noreferrer" class="mod__title ds-strong">{{ mod.title }}</a>
                             <span class="mod__loaders mono-micro">{{ mod.frameworks.map((f) => f.name).join(" · ") }}</span>
                         </span>
-                        <DsBadge tone="ok" class="mod__badge">Live</DsBadge>
+                        <DsBadge tone="ok" class="mod__badge">{{ $t("modsPage.badges.live") }}</DsBadge>
                     </div>
 
-                    <p class="mod__desc">{{ mod.description }}</p>
+                    <p class="mod__desc">{{ $t(`modsPage.items.${mod.id}.description`) }}</p>
 
                         <div class="mod__tags">
                             <span v-for="tag in mod.tags" :key="tag" class="mod__tag mono-micro">{{ tag }}</span>
@@ -110,14 +110,14 @@
         <section class="ds-container">
             <div class="mods__support ds-matrix ds-bleed">
                 <div class="mods__band">
-                    <span class="mono-micro mods__band-index">03</span>
-                    <span class="eyebrow">Support</span>
+                    <span class="mod__band-index">03</span>
+                    <span class="eyebrow">{{ $t("modsPage.support") }}</span>
                     <span class="mods__rule" aria-hidden="true" />
-                    <span class="mono-micro mods__band-read">Free · No ads · No paywall</span>
+                    <span class="mono-micro mods__band-read">{{ $t("modsPage.supportRead") }}</span>
                 </div>
 
                 <div class="mods__support-copy">
-                    <p class="mods__support-text">The mods stay free. If one of them saved you a headache, you can throw something back, and it goes straight into the next release.</p>
+                    <p class="mods__support-text">{{ $t("modsPage.supportText") }}</p>
                 </div>
 
                 <a
@@ -145,9 +145,9 @@ import sources from "~/data/sources.json";
 import { mods } from "~/data/landing";
 
 interface Mod {
+    id: string;
     title: string;
     url: string;
-    description: string;
     shields: { name: string; url: string }[];
     github: string;
     icon: string;
@@ -155,9 +155,11 @@ interface Mod {
     tags: string[];
 }
 
+const { t } = useI18n();
 const modList = projects.mods.projects as Mod[];
 const github = projects.mods.github;
 const support = sources.support ?? [];
+const pageTitle = useLocaleList("modsPage.title");
 
 /* Every loader named by any mod, counted once. */
 const loaders = [...new Set(modList.flatMap((mod) => mod.frameworks.map((f) => f.name)))];
@@ -167,7 +169,7 @@ const loaders = [...new Set(modList.flatMap((mod) => mod.frameworks.map((f) => f
 const voids2 = computed(() => modList.length % 2);
 const voids3 = computed(() => (3 - (modList.length % 3)) % 3);
 
-useSeoMeta({ title: "Trat Minecraft Mods", description: "I build cool Minecraft mods with more than 500k downloads." });
+useSeoMeta({ title: t("seo.mods.title"), description: t("seo.mods.description") });
 useSchemaOrg([
     defineBreadcrumb({
         itemListElement: [
@@ -176,18 +178,18 @@ useSchemaOrg([
                 item: "/",
             },
             {
-                name: "Minecraft Mods",
+                name: t("nav.mods"),
             },
         ],
     }),
 ]);
 defineOgImage("Default.takumi", {
-    title: "Yeah, I also\nmod Minecraft.",
-    subtitle: "Roughly 550k downloads across five mods, all still maintained.",
+    title: t("modsPage.title.0") + "\n" + t("modsPage.title.1"),
+    subtitle: t("modsPage.lead"),
     media: "/thumbnails/minecraft.webp",
     eyebrow: "Tratt Mods · Fabric, Forge and Neoforge",
-    status: "Mods live",
-    footer: ["Transfer Chest", "Launchers", "Chunk Loader", "Browse the mods"],
+    status: t("modsPage.badges.live"),
+    footer: ["Transfer Chest", "Launchers", "Chunk Loader", t("modsPage.browse")],
 });
 </script>
 

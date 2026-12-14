@@ -1,24 +1,24 @@
 <template>
     <section id="about" class="about ds-container">
         <div class="about__grid ds-matrix ds-bleed">
-            <DsSectionHead class="ds-head-row" index="03" :eyebrow="about.eyebrow" :title="about.title" title-class="max-w-[22ch]" />
+            <DsSectionHead class="ds-head-row" index="03" :eyebrow="$t('about.eyebrow')" :title="aboutTitle" title-class="max-w-[22ch]" />
 
             <div class="about__item about__item--copy">
                 <div class="about__copy">
-                    <p v-for="(paragraph, i) in about.paragraphs" :key="i" class="lead about__paragraph">{{ paragraph }}</p>
+                    <p v-for="(paragraph, i) in paragraphs" :key="i" class="lead about__paragraph">{{ paragraph }}</p>
                 </div>
             </div>
 
             <div class="about__item about__item--media">
-                <img src="/trat.jpg" alt="Portrait of Matteo Beltrame" width="1024" height="1024" class="about__portrait" loading="lazy" />
+                <img src="/trat.jpg" :alt="$t('nav.home')" width="1024" height="1024" class="about__portrait" loading="lazy" />
             </div>
 
-            <div v-for="(stat, i) in stats" :key="stat.label" class="about__item about__item--stat">
+            <div v-for="(stat, i) in stats" :key="stat.id" class="about__item about__item--stat">
                 <div class="about__stat">
                     <div class="about__stat-text">
                         <span class="about__stat-index mono-micro">[{{ String(i + 1).padStart(2, "0") }}]</span>
                         <span class="about__stat-value">{{ stat.value }}</span>
-                        <span class="about__stat-label mono-micro">{{ stat.label }}</span>
+                        <span class="about__stat-label mono-micro">{{ $t(`about.stats.${stat.id}`) }}</span>
                     </div>
                 </div>
             </div>
@@ -26,17 +26,17 @@
             <!-- Experience and education share one grid: row n of each column is
                  entry n, and the unused education rows stay empty. -->
             <div class="about__colhead about__item--exp">
-                <span class="eyebrow">Experience</span>
+                <span class="eyebrow">{{ $t("about.experience.eyebrow") }}</span>
                 <span class="about__rule" aria-hidden="true" />
             </div>
 
-            <div v-for="(entry, i) in experience" :key="entry.role" class="about__item about__item--exp">
+            <div v-for="(entry, i) in experience" :key="entry.id" class="about__item about__item--exp">
                 <div class="timeline__item">
                     <span class="timeline__index mono-micro">{{ String(i + 1).padStart(2, "0") }}</span>
                     <div class="timeline__content">
                         <div class="timeline__row">
                             <div class="timeline__identity">
-                                <p class="timeline__role">{{ entry.role }}</p>
+                                <p class="timeline__role">{{ $t(`about.experience.items.${entry.id}.role`) }}</p>
                                 <component
                                     :is="entry.orgHref ? 'a' : 'span'"
                                     :href="entry.orgHref"
@@ -49,33 +49,33 @@
                                 </component>
                             </div>
                             <div class="timeline__meta">
-                                <span class="timeline__kind mono-micro">{{ entry.kind }}</span>
-                                <span class="timeline__period mono-micro">{{ entry.period }}</span>
+                                <span class="timeline__kind mono-micro">{{ $t(`about.experience.items.${entry.id}.kind`) }}</span>
+                                <span class="timeline__period mono-micro">{{ $t(`about.experience.items.${entry.id}.period`) }}</span>
                             </div>
                         </div>
-                        <p class="timeline__desc">{{ entry.description }}</p>
+                        <p class="timeline__desc">{{ $t(`about.experience.items.${entry.id}.description`) }}</p>
                     </div>
                 </div>
             </div>
 
             <div class="about__colhead about__item--edu">
-                <span class="eyebrow">Education</span>
+                <span class="eyebrow">{{ $t("about.education.eyebrow") }}</span>
                 <span class="about__rule" aria-hidden="true" />
             </div>
 
-            <div v-for="(item, i) in education" :key="item.title" class="about__item about__item--edu">
+            <div v-for="(item, i) in education" :key="item.id" class="about__item about__item--edu">
                 <div class="edu__cell">
                     <div class="edu__head">
                         <span class="edu__index mono-micro">[{{ String(i + 1).padStart(2, "0") }}]</span>
-                        <p class="edu__title">{{ item.title }}</p>
-                        <span class="edu__grade mono-micro">{{ item.grade }}</span>
+                        <p class="edu__title">{{ $t(`about.education.items.${item.id}.title`) }}</p>
+                        <span class="edu__grade mono-micro">{{ $t(`about.education.items.${item.id}.grade`) }}</span>
                     </div>
                     <a :href="item.schoolHref" target="_blank" rel="noopener noreferrer" class="edu__school">
                         {{ item.school }}
                         <u-icon name="material-symbols:arrow-outward-rounded" class="size-3 opacity-50" />
                     </a>
-                    <p class="edu__thesis">{{ item.thesis }}</p>
-                    <p class="edu__abstract">{{ item.abstract }}</p>
+                    <p class="edu__thesis">{{ $t(`about.education.items.${item.id}.thesis`) }}</p>
+                    <p class="edu__abstract">{{ $t(`about.education.items.${item.id}.abstract`) }}</p>
                 </div>
             </div>
 
@@ -85,7 +85,10 @@
 </template>
 
 <script lang="ts" setup>
-import { about, education, experience, stats } from "~/data/landing";
+import { education, experience, stats } from "~/data/landing";
+
+const aboutTitle = useLocaleList("about.title");
+const paragraphs = useLocaleList("about.paragraphs");
 
 /* One empty slot per experience row that education has no entry for. */
 const voids = computed(() => Array.from({ length: Math.max(0, experience.length - education.length) }, (_, i) => i));

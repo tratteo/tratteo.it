@@ -5,7 +5,7 @@
                 <div class="err__grid ds-matrix ds-bleed">
                     <div class="ds-head-row err__head">
                         <span class="mono-micro err__index">ERR</span>
-                        <span class="eyebrow">Signal lost</span>
+                        <span class="eyebrow">{{ $t("errors.signalLost") }}</span>
                         <span class="err__rule" aria-hidden="true" />
                         <span class="mono-micro err__code">{{ statusCode }}</span>
                     </div>
@@ -19,8 +19,8 @@
                         </div>
 
                         <div class="err__actions">
-                            <DsButton icon="material-symbols:north-rounded" glyph="none" @click="backHome">Back home</DsButton>
-                            <DsButton to="/articles" variant="ghost" size="sm" icon="material-symbols:archive-outline-rounded" glyph="vertical">Read something useful</DsButton>
+                            <DsButton icon="material-symbols:north-rounded" glyph="none" @click="backHome">{{ $t("common.backHome") }}</DsButton>
+                            <DsButton :to="localePath('/articles')" variant="ghost" size="sm" icon="material-symbols:archive-outline-rounded" glyph="vertical">{{ $t("common.readSomething") }}</DsButton>
                         </div>
                     </div>
                 </div>
@@ -31,18 +31,20 @@
 
 <script lang="ts" setup>
 const error = useError();
+const { t } = useI18n();
+const localePath = useLocalePath();
 
 const statusCode = computed(() => error.value?.statusCode ?? 404);
 
 const headline = computed(() => {
-    if (statusCode.value === 404) return "This page moved, or never existed.";
-    if (statusCode.value >= 500) return "Something broke on my side.";
-    return "That request didn't go through.";
+    if (statusCode.value === 404) return t("errors.notFoundTitle");
+    if (statusCode.value >= 500) return t("errors.serverTitle");
+    return t("errors.genericTitle");
 });
 
 const message = computed(() => {
-    if (statusCode.value === 404) return "The link is dead or the URL has a typo in it. The rest of the site is fine.";
-    return error.value?.statusMessage || "Give it another go, it usually works on the second attempt.";
+    if (statusCode.value === 404) return t("errors.notFoundMessage");
+    return error.value?.statusMessage || t("errors.genericMessage");
 });
 
 useSeoMeta({
@@ -51,15 +53,15 @@ useSeoMeta({
 });
 
 defineOgImage("Default.takumi", {
-    title: "Signal lost.",
-    subtitle: "That page isn't here, but the rest of the site is.",
-    eyebrow: "Matteo Beltrame · Error handling",
+    title: t("errors.ogTitle"),
+    subtitle: t("errors.ogSubtitle"),
+    eyebrow: `${appMeta.author.name} · ${statusCode.value}`,
     status: `Status ${statusCode.value}`,
-    footer: ["Home", "Articles", "Minecraft mods", "Get in touch"],
+    footer: [t("common.backHome"), t("nav.blog"), t("nav.mods"), t("nav.cta")],
 });
 
 function backHome() {
-    clearError({ redirect: "/" });
+    clearError({ redirect: localePath("/") });
 }
 </script>
 

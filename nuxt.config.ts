@@ -62,12 +62,12 @@ export default defineNuxtConfig({
             ],
             link: [
                 { rel: "icon", type: "image/png", href: "/favicon-96x96.png", sizes: "96x96" },
-                { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
                 { rel: "shortcut icon", href: "/favicon.ico" },
                 { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
                 { rel: "manifest", href: "/site.webmanifest" },
             ],
-            htmlAttrs: { lang: "en" },
+            /* The document language is written per route by i18n (useLocaleHead),
+               so it is not pinned here. */
         },
     },
     robots: {
@@ -138,6 +138,15 @@ export default defineNuxtConfig({
                 "logos:markdown",
                 "logos:arduino",
                 "logos:bun",
+                "material-symbols:groups-rounded",
+                "material-symbols:schedule-rounded",
+                "material-symbols:lock-rounded",
+                "material-symbols:tune-rounded",
+                "material-symbols:menu-book-rounded",
+                "material-symbols:language-rounded",
+                "material-symbols:check-circle-rounded",
+                "material-symbols:playlist-add-check-rounded",
+                "twemoji:flag-for-flag-united-kingdom",
             ],
             sizeLimitKb: 1024,
         },
@@ -193,7 +202,22 @@ export default defineNuxtConfig({
             { name: "Geist Mono", provider: "google", weights: [400, 500, 600], subsets: ["latin"] },
         ],
     },
-    modules: ["@nuxt/ui", "@vueuse/nuxt", "@pinia/nuxt", "@nuxt/content", "@nuxtjs/seo", "@nuxt/scripts"],
+    /* English is the site's own language and keeps the URLs it already has;
+       Italian lives under /it. A static build therefore holds one page per
+       language instead of the default duplicated under /en as well. */
+    i18n: {
+        baseUrl: appMeta.url,
+        strategy: "prefix_except_default",
+        defaultLocale: "en",
+        locales: [
+            { code: "en", name: "English", language: "en", file: "en.json" },
+            { code: "it", name: "Italiano", language: "it", file: "it.json" },
+        ],
+        /* No client-side redirect on a prerendered site: the switcher is explicit,
+           and a bot never sees a route that resolves somewhere else. */
+        detectBrowserLanguage: false,
+    },
+    modules: ["@nuxt/ui", "@vueuse/nuxt", "@pinia/nuxt", "@nuxt/content", "@nuxtjs/seo", "@nuxt/scripts", "@nuxtjs/i18n"],
 
     compatibilityDate: "2025-07-15",
 });

@@ -12,12 +12,13 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 useSeoMeta({
-    title: "Matteo Beltrame · Problems in, products out",
-    description:
-        "CTO at Hybrida, founder of Reviy. I design, build and ship software: AI platforms, web apps and embedded systems. And I help brands get found on Google and on AI search. Tell me what's stuck.",
-    ogTitle: "Matteo Beltrame · Problems in, products out",
-    ogDescription: "CTO at Hybrida, founder of Reviy. I build software that ships, and I'll help you get found on Google and AI search.",
+    title: t("seo.home.title"),
+    description: t("seo.home.description"),
+    ogTitle: t("seo.home.title"),
+    ogDescription: t("seo.home.description"),
 });
 
 defineOgImage("Default.takumi", { avatarUrl: "/web-app-manifest-512x512.png" });

@@ -1,99 +1,66 @@
 {
     "projects": [
         {
-            "title": "Reviy",
-            "role": "Founder & CTO",
+            "id": "reviy",
             "status": "shipped",
             "thumbnail": "/thumbnails/reviy.webp",
             "url": "https://reviy.app?utm_source=personal_site",
-            "description": "The ultimate AI-powered SaaS platform that creates and optimises content for your brand to make it the first recommendation on AI Search platforms.",
             "links": [],
             "icon": "/logos/reviy-white.svg",
-            "tags": [
-                "ai",
-                "saas"
-            ]
+            "tags": ["ai", "saas"]
         },
         {
-            "title": "Bubblet",
-            "role": "Creator",
+            "id": "bubblet",
             "status": "shipped",
             "thumbnail": "/thumbnails/bubblet.webp",
             "url": "https://bubblet.vercel.app?utm_source=personal_site",
-            "description": "Make your websites alive. A free customizable hub: add it to any website, display personal information, projects, news and affiliate links.",
             "links": [],
             "icon": "/icons/bubblet.webp",
-            "tags": [
-                "dev",
-                "tool"
-            ]
+            "tags": ["dev", "tool"]
         },
         {
-            "title": "Depthlog",
-            "role": "Creator",
+            "id": "depthlog",
             "status": "shipped",
             "thumbnail": "/thumbnails/depthlog.webp",
             "url": "https://depthlog.net?utm_source=personal_site",
-            "description": "The most accurate, simple and versatile scuba dive log and companion.",
             "links": [],
             "icon": "/icons/depthlog.svg",
-            "tags": [
-                "app",
-                "web"
-            ]
+            "tags": ["app", "web"]
         },
         {
-            "title": "Agendista",
-            "role": "Founder & Creator",
+            "id": "agendista",
             "status": "archived",
             "thumbnail": "/thumbnails/agendista.webp",
             "url": "https://agendista.it?utm_source=personal_site",
-            "description": "Free your time by automatizing reservations.",
             "links": [],
             "icon": "/icons/agendista.svg",
-            "tags": [
-                "app",
-                "web",
-                "b2b"
-            ]
+            "tags": ["app", "web", "b2b"]
         },
         {
-            "title": "Codemeup",
-            "role": "Creator",
+            "id": "codemeup",
             "status": "archived",
             "thumbnail": "/thumbnails/codemeup.svg",
             "url": "https://codemeup.dev?utm_source=personal_site",
-            "description": "Embed code snippets directly from Github in a blink.",
             "icon": "/icons/codemeup.png",
-            "tags": [
-                "dev",
-                "tool",
-                "api"
-            ]
+            "tags": ["dev", "tool", "api"]
         },
         {
-            "title": "Wildspace (ex Atera)",
-            "role": "Creator & Founder",
+            "id": "wildspace",
             "status": "archived",
             "thumbnail": "/thumbnails/wildspace.webp",
             "url": null,
-            "description": "The first software platform that directly connects outdoor passionates with the entrepreneurs of the outdoor sector.",
             "links": [],
             "icon": "/icons/wildspace.svg",
-            "tags": [
-                "b2b/b2c",
-                "web",
-                "mobile"
-            ]
+            "tags": ["b2b/b2c", "web", "mobile"]
         }
     ],
     "mods": {
         "github": "https://github.com/trat-mods",
         "projects": [
             {
+                "id": "transferChest",
                 "title": "Transfer Chest",
                 "url": "https://www.curseforge.com/minecraft/mc-mods/transfer-chest",
-                "description": "Transfer items at any time and in any dimension in a blink.",
                 "shields": [
                     {
                         "name": "Curseforge",
@@ -108,25 +75,15 @@
                 "icon": "https://github.com/trat-mods/TransferChest/blob/main/icon.png?raw=true",
                 "wiki": "https://github.com/trat-mods/TransferChest/blob/main/README.md",
                 "frameworks": [
-                    {
-                        "name": "Fabric",
-                        "icon": "/icons/fabric.jpeg"
-                    },
-                    {
-                        "name": "Forge",
-                        "icon": "/icons/forge.jpeg"
-                    }
+                    { "name": "Fabric", "icon": "/icons/fabric.jpeg" },
+                    { "name": "Forge", "icon": "/icons/forge.jpeg" }
                 ],
-                "tags": [
-                    "storage",
-                    "addons",
-                    "magic"
-                ]
+                "tags": ["storage", "addons", "magic"]
             },
             {
+                "id": "launchers",
                 "title": "Launchers",
                 "url": "https://www.curseforge.com/minecraft/mc-mods/launchers",
-                "description": "Launch anything with the Launchers: items, entities players and more.",
                 "shields": [
                     {
                         "name": "Curseforge",
@@ -140,30 +97,16 @@
                 "icon": "https://github.com/trat-mods/LaunchersMod/blob/main/icon.png?raw=true",
                 "github": "https://github.com/trat-mods/LaunchersMod",
                 "frameworks": [
-                    {
-                        "name": "Fabric",
-                        "icon": "/icons/fabric.jpeg"
-                    },
-                    {
-                        "name": "Forge",
-                        "icon": "/icons/forge.jpeg"
-                    },
-                    {
-                        "name": "Neoforge",
-                        "icon": "/icons/neoforge.jpeg"
-                    }
+                    { "name": "Fabric", "icon": "/icons/fabric.jpeg" },
+                    { "name": "Forge", "icon": "/icons/forge.jpeg" },
+                    { "name": "Neoforge", "icon": "/icons/neoforge.jpeg" }
                 ],
-                "tags": [
-                    "tech",
-                    "transport",
-                    "redstone",
-                    "automation"
-                ]
+                "tags": ["tech", "transport", "redstone", "automation"]
             },
             {
+                "id": "chunkLoader",
                 "title": "Literally Chunk Loader",
                 "url": "https://www.curseforge.com/minecraft/mc-mods/literally-chunk-loader",
-                "description": "A very simple yet functional vanilla inspired chunk loader.",
                 "shields": [
                     {
                         "name": "Curseforge",
@@ -177,26 +120,16 @@
                 "icon": "https://github.com/trat-mods/LiterallyChunkLoader/blob/main/icon.png?raw=true",
                 "github": "https://github.com/trat-mods/LiterallyChunkLoader",
                 "frameworks": [
-                    {
-                        "name": "Fabric",
-                        "icon": "/icons/fabric.jpeg"
-                    },
-                    {
-                        "name": "Forge",
-                        "icon": "/icons/forge.jpeg"
-                    }
+                    { "name": "Fabric", "icon": "/icons/fabric.jpeg" },
+                    { "name": "Forge", "icon": "/icons/forge.jpeg" }
                 ],
-                "tags": [
-                    "utility",
-                    "addons",
-                    "world"
-                ]
+                "tags": ["utility", "addons", "world"]
             },
             {
+                "id": "multihopper",
                 "title": "Multihopper",
                 "url": "https://www.curseforge.com/minecraft/mc-mods/multihopper",
                 "date": "01/09/2024",
-                "description": "Introduces a smart hopper that does not get clogged with items during transfering",
                 "shields": [
                     {
                         "name": "Curseforge",
@@ -209,23 +142,14 @@
                 ],
                 "icon": "https://github.com/trat-mods/Multihopper/blob/main/icon.png?raw=true",
                 "github": "https://github.com/trat-mods/Multihopper",
-                "frameworks": [
-                    {
-                        "name": "Fabric",
-                        "icon": "/icons/fabric.jpeg"
-                    }
-                ],
-                "tags": [
-                    "tech",
-                    "storage",
-                    "automation"
-                ]
+                "frameworks": [{ "name": "Fabric", "icon": "/icons/fabric.jpeg" }],
+                "tags": ["tech", "storage", "automation"]
             },
             {
+                "id": "notThatItem",
                 "title": "Not That Item!",
                 "url": "https://www.curseforge.com/minecraft/mc-mods/not-that-item",
                 "date": "18/09/2024",
-                "description": "Stop picking up trash when you don't want to. Introduces a filter that can prevent players from picking up unwanted items",
                 "shields": [
                     {
                         "name": "Curseforge",
@@ -238,16 +162,8 @@
                 ],
                 "github": "https://github.com/trat-mods/NotThatItem",
                 "icon": "https://github.com/trat-mods/NotThatItem/blob/main/icon.png?raw=true",
-                "frameworks": [
-                    {
-                        "name": "Fabric",
-                        "icon": "/icons/fabric.jpeg"
-                    }
-                ],
-                "tags": [
-                    "utility",
-                    "qol"
-                ]
+                "frameworks": [{ "name": "Fabric", "icon": "/icons/fabric.jpeg" }],
+                "tags": ["utility", "qol"]
             }
         ]
     }

@@ -10,7 +10,7 @@
                     <span v-if="index" class="post__index">[{{ String(index).padStart(2, "0") }}]</span>
                     <span class="post__date">{{ date }}</span>
                     <span v-if="readingTime" class="post__read">{{ readingTime }}</span>
-                    <span v-if="isNew" class="post__new">New</span>
+                    <span v-if="isNew" class="post__new">{{ $t("blog.new") }}</span>
                 </div>
 
                 <h3 class="post__title ds-strong">{{ article.title }}</h3>
@@ -40,13 +40,20 @@
 </template>
 
 <script lang="ts" setup>
-import type { ArticlesCollectionItem } from "@nuxt/content";
-import dayjs from "dayjs";
+import type { ArticlesEnCollectionItem, ArticlesItCollectionItem } from "@nuxt/content";
 
-const props = defineProps<{ article: ArticlesCollectionItem; index?: number }>();
+const props = defineProps<{ article: ArticlesEnCollectionItem | ArticlesItCollectionItem; index?: number }>();
 
-const date = computed(() => dayjs(props.article.date).format("DD MMM YYYY").toUpperCase());
-const readingTime = computed(() => (props.article.meta as { readingTime?: { text?: string } } | undefined)?.readingTime?.text);
+const { t, locale } = useI18n();
+
+const date = computed(() => formatArticleDate(props.article.date, locale.value));
+
+/* The reading time is computed by the content pipeline in minutes, and written
+   in the language of the page rather than with the pipeline's English string. */
+const readingTime = computed(() => {
+    const minutes = (props.article.meta as { readingTime?: { minutes?: number } } | undefined)?.readingTime?.minutes;
+    return minutes ? t("article.readingTime", { minutes: Math.max(1, Math.round(minutes)) }) : "";
+});
 
 const isNew = computed(() => Math.abs(Date.now() - new Date(props.article.date).getTime()) < 86400000 * 7);
 </script>

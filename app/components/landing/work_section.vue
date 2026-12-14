@@ -4,14 +4,14 @@
             <DsSectionHead
                 class="ds-head-row"
                 index="02"
-                eyebrow="Selected work"
-                :title="['Things I built,', 'and actually shipped.']"
-                lead="Some are products, some are tools, a couple are experiments that found real users. Every one of them is live (or was, until I learned what I needed to)."
+                :eyebrow="$t('work.eyebrow')"
+                :title="workTitle"
+                :lead="$t('work.lead')"
             />
 
             <component
                 v-for="(project, i) in projects"
-                :key="project.title"
+                :key="project.id"
                 :is="project.url ? 'a' : 'div'"
                 :href="project.url ?? undefined"
                 :target="project.url ? '_blank' : undefined"
@@ -22,22 +22,22 @@
                 <div class="work__ident">
                     <span class="work__index mono-micro">[{{ String(i + 1).padStart(2, "0") }}]</span>
                     <span class="work__fav">
-                        <img :src="project.icon" :alt="project.title" class="work__fav-img" loading="lazy" />
+                        <img :src="project.icon" :alt="$t(`work.items.${project.id}.title`)" class="work__fav-img" loading="lazy" />
                     </span>
                     <span class="work__name">
-                        <span class="work__title">{{ project.title }}</span>
-                        <span v-if="project.role" class="work__role mono-micro">{{ project.role }}</span>
+                        <span class="work__title">{{ $t(`work.items.${project.id}.title`) }}</span>
+                        <span class="work__role mono-micro">{{ $t(`work.items.${project.id}.role`) }}</span>
                     </span>
                 </div>
 
-                <p class="work__desc">{{ project.description }}</p>
+                <p class="work__desc">{{ $t(`work.items.${project.id}.description`) }}</p>
 
                 <div class="work__tags">
                     <span v-for="tag in project.tags" :key="tag" class="work__tag mono-micro">{{ tag }}</span>
                 </div>
 
                 <div class="work__tail">
-                    <DsBadge :tone="toneFor(project.status)">{{ capitalize(project.status) }}</DsBadge>
+                    <DsBadge :tone="toneFor(project.status)">{{ $t(`work.status.${project.status}`) }}</DsBadge>
                     <!-- The arrow slot is always rendered, so every status badge in
                          the column starts on the same edge. A project without a
                          public link gets the archive mark instead of nothing. -->
@@ -60,18 +60,17 @@
 
 <script lang="ts" setup>
 import projectsData from "~/data/projects.json";
-import { capitalize } from "~~/shared/utils/string";
 
 interface Project {
-    title: string;
-    role?: string;
+    id: string;
     status: string;
     thumbnail?: string;
-    description: string;
     url?: string | null;
     icon?: string;
     tags: string[];
 }
+
+const workTitle = useLocaleList("work.title");
 
 const statusPriority: Record<string, number> = { shipped: 1, validating: 2, archived: 3 };
 
