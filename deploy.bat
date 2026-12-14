@@ -1,13 +1,9 @@
 @echo off
-call git checkout main
-call git add --all
-if %1.==. (
-    call git commit -m "Release %date% %time%"
-) else (
-    call git commit -m "Release %date% %time%" -m %1
-)
-
-call git push
-call git rebase main release
-call git push origin -u release
-call git checkout main
+rem Thin wrapper: the deploy logic lives in scripts\deploy.mjs (AGENTS.md, Deployment).
+where bun >nul 2>nul
+if errorlevel 1 goto useNode
+bun "%~dp0scripts\deploy.mjs" %*
+exit /b %errorlevel%
+:useNode
+node "%~dp0scripts\deploy.mjs" %*
+exit /b %errorlevel%

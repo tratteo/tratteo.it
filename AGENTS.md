@@ -7,7 +7,7 @@ Personal portfolio + blog for Matteo Beltrame (`tratteo.it`). Nuxt 4, statically
 - Package manager is **bun** (`bun.lock`; `purge.bat` deletes `package-lock.json`/`bun.lock`). Do not use npm/pnpm.
 - `bun run dev` → `nuxt dev --host`; `bun run build` / `bun run generate` → SSG; `bun run preview`.
 - **No test, lint, format, or typecheck scripts exist.** Do not invent them or add config unasked. Verify via the dev server or `bun run build`.
-- Release is `deploy.bat [message]` (Windows): commits everything to `main`, pushes, rebases `release` onto `main`, pushes `release`, returns to `main`. Do not hand-roll the release flow.
+- Release is `deploy.bat [message]` (Windows, `deploy.sh` elsewhere), a thin wrapper around `scripts/deploy.mjs` (`bun run deploy`): it commits everything on `main`, pushes, fast-forwards `release` onto `main`, pushes `release`, returns to `main`; Vercel publishes from `release`. `--dry-run` prints the steps without pushing. The same script is shared with the other Hybrida repos; change it everywhere or nowhere. Do not hand-roll the release flow.
 
 ## Structure
 
