@@ -202,10 +202,12 @@ const image = computed(() => slide.value.image);
 }
 
 .console__label {
+    font-size: 0.75rem;
     color: var(--ds-text-faint);
 }
 
 .console__sub {
+    font-size: 0.75rem;
     color: var(--ds-text-dim);
 }
 
@@ -214,8 +216,8 @@ const image = computed(() => slide.value.image);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.75rem;
-    padding: 0.6rem 0.85rem;
+    gap: 0.3rem 0.75rem;
+    padding: 0.5rem 0.85rem;
     background: var(--ds-surface-1);
 }
 
@@ -223,10 +225,12 @@ const image = computed(() => slide.value.image);
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    font-size: 0.75rem;
     color: var(--ds-text);
 }
 
 .console__bar-read {
+    font-size: 0.75rem;
     color: var(--ds-text-dim);
 }
 
@@ -270,7 +274,7 @@ const image = computed(() => slide.value.image);
 
 .console__role-name {
     font-family: var(--font-heading);
-    font-size: clamp(1.05rem, 3.4vw, 1.3rem);
+    font-size: clamp(1.2rem, 3.6vw, 1.45rem);
     font-weight: 500;
     letter-spacing: -0.03em;
     color: var(--ds-text);
@@ -279,13 +283,13 @@ const image = computed(() => slide.value.image);
 
 /* ---- signals ---- */
 .console__signal {
-    gap: 0.15rem;
-    padding: 1.1rem;
+    gap: 0.1rem;
+    padding: 0.85rem 1rem;
 }
 
 .console__value {
     font-family: var(--font-heading);
-    font-size: clamp(1.05rem, 3.4vw, 1.3rem);
+    font-size: clamp(1.2rem, 3.6vw, 1.45rem);
     font-weight: 500;
     letter-spacing: -0.03em;
     color: var(--ds-text);
@@ -296,7 +300,7 @@ const image = computed(() => slide.value.image);
 .console__meter {
     display: flex;
     gap: 3px;
-    margin-top: 0.4rem;
+    margin-top: 0.3rem;
 }
 
 .console__tick {
@@ -320,7 +324,7 @@ const image = computed(() => slide.value.image);
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.5rem 1.1rem;
+    padding: 0.4rem 1.1rem;
     border-bottom: var(--ds-hair) solid var(--ds-line);
     background: var(--ds-surface-1);
 }
@@ -329,8 +333,8 @@ const image = computed(() => slide.value.image);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0.62rem 1.1rem;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
     border-top: var(--ds-hair) solid var(--ds-line);
     transition: background-color var(--ds-quick) var(--ds-ease-out);
 }
@@ -351,10 +355,15 @@ const image = computed(() => slide.value.image);
 
 .console__brand-name {
     font-family: var(--font-heading);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
+    line-height: 1.4;
     letter-spacing: -0.01em;
     color: var(--ds-text);
+}
+
+.console__brand .console__sub {
+    font-size: 0.6875rem;
 }
 
 .console__brand-logo {
@@ -384,7 +393,7 @@ const image = computed(() => slide.value.image);
 /* ---- service index ---- */
 .console__strip {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
     gap: var(--ds-hair);
     height: 100%;
     background: var(--ds-line);
@@ -395,8 +404,8 @@ const image = computed(() => slide.value.image);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.2rem;
-    padding: 0.55rem 0.3rem;
+    gap: 0.15rem;
+    padding: 0.45rem 0.2rem;
     background: var(--ds-surface-2);
     text-align: center;
     transition: background-color var(--ds-quick) var(--ds-ease-out);
@@ -407,14 +416,13 @@ const image = computed(() => slide.value.image);
 }
 
 .console__lane-index {
+    font-size: 0.6875rem;
     color: var(--ds-text-faint);
 }
 
 .console__lane-label {
+    font-size: 0.75rem;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
 }
 
 .console__filler {
@@ -439,6 +447,33 @@ const image = computed(() => slide.value.image);
 @media (max-width: 559px) {
     .console {
         grid-template-columns: 1fr;
+    }
+}
+
+/* In the tight two-column range the bar tightens instead of wrapping, and the
+   identity reclaims room from its own frame so the longest role still fits on
+   one line at the larger type size. */
+@media (min-width: 1024px) and (max-width: 1200px) {
+    .console__bar {
+        gap: 0.25rem 0.3rem;
+        padding: 0.5rem 0.45rem;
+    }
+
+    .console__bar-live,
+    .console__bar-read {
+        font-size: 0.6875rem;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1120px) {
+    .console__identity {
+        gap: 0.55rem;
+        padding: 1.1rem 0.7rem;
+    }
+
+    .console__avatar {
+        width: 3rem;
+        height: 3rem;
     }
 }
 </style>

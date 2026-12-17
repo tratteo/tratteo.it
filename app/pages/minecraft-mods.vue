@@ -410,15 +410,18 @@ defineOgImage("Default.takumi", {
 .mod__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: 0.15rem 0;
     flex: 0 0 auto;
 }
 
 .mod__tag {
-    padding: 0.2rem 0.45rem;
-    border: var(--ds-hair) solid var(--ds-line);
-    border-radius: var(--ds-r-control);
-    color: var(--ds-text-dim);
+    color: var(--ds-text-muted);
+}
+
+.mod__tag + .mod__tag::before {
+    content: "·";
+    padding-inline: 0.35rem;
+    color: var(--ds-text-faint);
 }
 
 .mod__foot {

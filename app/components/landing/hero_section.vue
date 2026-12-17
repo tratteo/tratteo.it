@@ -132,10 +132,6 @@ const ENTER_DURATION = 0.7;
     background: var(--ds-line);
 }
 
-.hero__eyebrow {
-    letter-spacing: 0.06em;
-}
-
 .hero__title {
     margin-top: 0.25rem;
 }

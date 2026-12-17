@@ -1,16 +1,5 @@
 <template>
     <footer class="footer ds-container">
-        <div class="footer__telemetry">
-            <span class="footer__live mono-micro">
-                <span class="ds-pip" />
-                {{ $t("footer.online") }}
-            </span>
-            <span class="mono-micro footer__read">{{ clock }}</span>
-            <span class="mono-micro footer__read">{{ zone }}</span>
-            <span class="footer__fill" aria-hidden="true" />
-            <span class="mono-micro footer__read">{{ $t("footer.build", { year }) }}</span>
-        </div>
-
         <div class="footer__matrix ds-matrix ds-matrix--closed ds-bleed">
             <div class="footer__col">
                 <span class="footer__label mono-micro">{{ $t("footer.ident") }}</span>
@@ -20,20 +9,17 @@
 
             <nav class="footer__col" :aria-label="$t('footer.navigation')">
                 <span class="footer__label mono-micro">{{ $t("footer.navigation") }}</span>
-                <NuxtLink v-for="(item, i) in nav" :key="item.href" :to="localePath(item.href)" class="footer__link">
-                    <span class="footer__link-index mono-micro">[{{ String(i + 1).padStart(2, "0") }}]</span>
+                <NuxtLink v-for="item in nav" :key="item.href" :to="localePath(item.href)" class="footer__link">
                     <span>{{ $t(item.labelKey) }}</span>
                 </NuxtLink>
             </nav>
 
             <div class="footer__col">
                 <span class="footer__label mono-micro">{{ $t("footer.elsewhere") }}</span>
-                <NuxtLink to="/articles" class="footer__link">
-                    <span class="footer__link-index mono-micro">[06]</span>
+                <NuxtLink :to="localePath('/articles')" class="footer__link">
                     <span>{{ $t("nav.blog") }}</span>
                 </NuxtLink>
-                <NuxtLink to="/minecraft-mods" class="footer__link">
-                    <span class="footer__link-index mono-micro">[07]</span>
+                <NuxtLink :to="localePath('/minecraft-mods')" class="footer__link">
                     <span>{{ $t("nav.mods") }}</span>
                 </NuxtLink>
             </div>
@@ -41,7 +27,6 @@
             <div class="footer__col">
                 <span class="footer__label mono-micro">{{ $t("footer.coordinates") }}</span>
                 <a :href="`mailto:${email}`" class="footer__link">
-                    <span class="footer__link-index mono-micro">[08]</span>
                     <span>{{ email }}</span>
                 </a>
                 <span class="contact__location mono-micro">
@@ -49,7 +34,6 @@
                     {{ $t("contact.location") }}
                 </span>
                 <a href="#" class="footer__link" @click.prevent="scrollTop">
-                    <span class="footer__link-index mono-micro">[09]</span>
                     <span>{{ $t("footer.backToTop") }}</span>
                 </a>
             </div>
@@ -65,24 +49,6 @@ const email = appMeta.author.email;
 const year = new Date().getFullYear();
 const prefersReduced = usePreferredReducedMotion();
 const localePath = useLocalePath();
-
-/* The clock is client only so the prerendered markup stays deterministic. */
-const now = ref<Date | null>(null);
-const zone = ref("");
-
-let timer: ReturnType<typeof setInterval> | undefined;
-
-onMounted(() => {
-    now.value = new Date();
-    zone.value = Intl.DateTimeFormat().resolvedOptions().timeZone.replace("_", " ");
-    timer = setInterval(() => (now.value = new Date()), 1000);
-});
-
-onUnmounted(() => {
-    if (timer) clearInterval(timer);
-});
-
-const clock = computed(() => (now.value ? now.value.toLocaleTimeString("en-GB", { hour12: false }) : "--:--:--"));
 
 /* Works on every page: no hash to push, and no dependency on the landing's own
    top anchor. */
@@ -100,30 +66,6 @@ function scrollTop() {
 .footer {
     padding-block: calc(var(--ds-pad) * 2.4) calc(var(--ds-pad) * 1.8);
     border-bottom: var(--ds-hair) solid var(--ds-line);
-}
-
-/* Telemetry header: live status, a running clock, and the build marker. */
-.footer__telemetry {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.25rem;
-    padding-bottom: calc(var(--ds-pad) * 1.5);
-}
-
-.footer__live {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--ds-text);
-}
-
-.footer__read {
-    color: var(--ds-text-dim);
-}
-
-.footer__fill {
-    flex: 1;
 }
 
 /* Four quadrants sharing single hairlines, aligned to the frame rails. */
@@ -177,10 +119,6 @@ function scrollTop() {
 .footer__flag {
     margin-right: 0.35rem;
     vertical-align: -0.1em;
-}
-
-.footer__link-index {
-    color: var(--ds-text-faint);
 }
 
 @media (min-width: 768px) {

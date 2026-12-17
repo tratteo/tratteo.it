@@ -1,7 +1,7 @@
 <template>
     <section id="about" class="about ds-container">
         <div class="about__grid ds-matrix ds-bleed">
-            <DsSectionHead class="ds-head-row" index="03" :eyebrow="$t('about.eyebrow')" :title="aboutTitle" title-class="max-w-[22ch]" />
+            <DsSectionHead class="ds-head-row" index="04" :eyebrow="$t('about.eyebrow')" :title="aboutTitle" title-class="max-w-[22ch]" />
 
             <div class="about__item about__item--copy">
                 <div class="about__copy">

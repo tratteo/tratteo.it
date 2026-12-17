@@ -71,6 +71,14 @@ export const services: Service[] = [
     { id: "growth", icon: "material-symbols:trending-up-rounded", tags: ["performance", "scale", "revenue"] },
 ];
 
+/** The dedicated AI training path band on the landing: where it leads and the
+ *  facts and phases it quotes from the service page. */
+export const aiTraining = {
+    href: "/services/ai-training",
+    phases: ["base", "departments", "systems"],
+    facts: ["weeks", "flow", "licences"],
+};
+
 export interface Stat {
     /** Message key under about.stats. */
     id: string;

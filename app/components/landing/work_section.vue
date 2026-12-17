@@ -3,7 +3,7 @@
         <div class="work__list ds-matrix ds-bleed">
             <DsSectionHead
                 class="ds-head-row"
-                index="02"
+                index="03"
                 :eyebrow="$t('work.eyebrow')"
                 :title="workTitle"
                 :lead="$t('work.lead')"
@@ -168,15 +168,18 @@ function toneFor(status: string): "ok" | "warn" | "info" {
 .work__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: 0.15rem 0;
     flex: 0 0 auto;
 }
 
 .work__tag {
-    padding: 0.2rem 0.45rem;
-    border: var(--ds-hair) solid var(--ds-line);
-    border-radius: var(--ds-r-control);
-    color: var(--ds-text-dim);
+    color: var(--ds-text-muted);
+}
+
+.work__tag + .work__tag::before {
+    content: "·";
+    padding-inline: 0.35rem;
+    color: var(--ds-text-faint);
 }
 
 .work__tail {

@@ -162,15 +162,18 @@ useSchemaOrg([
 .hub__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: 0.15rem 0;
     padding-top: 0.35rem;
 }
 
 .hub__tag {
-    padding: 0.2rem 0.45rem;
-    border: var(--ds-hair) solid var(--ds-line);
-    border-radius: var(--ds-r-control);
-    color: var(--ds-text-dim);
+    color: var(--ds-text-muted);
+}
+
+.hub__tag + .hub__tag::before {
+    content: "·";
+    padding-inline: 0.35rem;
+    color: var(--ds-text-faint);
 }
 
 .hub__flow {

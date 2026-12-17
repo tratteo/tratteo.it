@@ -20,7 +20,7 @@
                 </nav>
 
                 <div class="nav__actions">
-                    <NuxtLink to="/articles" class="nav__link nav__link--soft" :class="route.path.includes('/articles') && 'is-active'">{{ $t("nav.blog") }}</NuxtLink>
+                    <NuxtLink :to="localePath('/articles')" class="nav__link nav__link--soft" :class="route.path.includes('/articles') && 'is-active'">{{ $t("nav.blog") }}</NuxtLink>
                     <span class="nav__lang"><DsLanguageSwitch /></span>
                     <DsThemeToggle />
                     <DsButton size="sm" :to="`mailto:${email}`" icon="material-symbols:arrow-outward-rounded" class="nav__cta">{{ $t("nav.cta") }}</DsButton>
@@ -62,11 +62,11 @@
                     </motion.a>
                 </motion.nav>
                 <motion.div class="nav__overlay-foot ds-container" :variants="itemVariants" initial="closed" animate="open" exit="closed">
-                    <NuxtLink to="/articles" class="nav__overlay-link nav__overlay-link--sm" @click="open = false">
+                    <NuxtLink :to="localePath('/articles')" class="nav__overlay-link nav__overlay-link--sm" @click="open = false">
                         <span class="nav__overlay-label">{{ $t("nav.blog") }}</span>
                         <u-icon name="material-symbols:arrow-outward-rounded" class="size-4 opacity-40" />
                     </NuxtLink>
-                    <NuxtLink to="/minecraft-mods" class="nav__overlay-link nav__overlay-link--sm" @click="open = false">
+                    <NuxtLink :to="localePath('/minecraft-mods')" class="nav__overlay-link nav__overlay-link--sm" @click="open = false">
                         <span class="nav__overlay-label">{{ $t("nav.mods") }}</span>
                         <u-icon name="material-symbols:arrow-outward-rounded" class="size-4 opacity-40" />
                     </NuxtLink>

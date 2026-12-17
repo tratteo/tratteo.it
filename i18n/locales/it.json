@@ -107,6 +107,48 @@
             }
         }
     },
+    "aiTraining": {
+        "eyebrow": "Formazione AI per aziende",
+        "title": [
+            "Formazione AI per aziende",
+            "Un flusso operativo per reparto."
+        ],
+        "lead": "Quattro settimane dall'avvio alla verifica. Formiamo il vostro team sugli strumenti AI che già pagate, sui vostri documenti, e lasciamo un flusso operativo attivo per reparto. Nessuna licenza da comprare.",
+        "orbLabel": "Tre fasi",
+        "phases": {
+            "base": {
+                "tag": "Fase 1",
+                "title": "Le basi per tutto il team",
+                "objective": "Prompt, skill condivise e regole sui dati per tutti"
+            },
+            "departments": {
+                "tag": "Fase 2",
+                "title": "Un flusso per reparto",
+                "objective": "Un flusso reale, attivo sui vostri account"
+            },
+            "systems": {
+                "tag": "Fase 3",
+                "title": "Integrazione con i sistemi",
+                "objective": "Colleghiamo i flussi ai sistemi che già usate"
+            }
+        },
+        "facts": {
+            "weeks": {
+                "value": "4",
+                "label": "settimane, dall'avvio alla verifica"
+            },
+            "flow": {
+                "value": "1",
+                "label": "flusso operativo per reparto"
+            },
+            "licences": {
+                "value": "0",
+                "label": "licenze da comprare"
+            }
+        },
+        "cta": "Vedi il programma di formazione AI",
+        "note": "Fasi 1 e 2 sono un unico incarico. La fase 3 si quota a parte."
+    },
     "work": {
         "eyebrow": "Lavori scelti",
         "title": [
@@ -370,16 +412,16 @@
     "service": {
         "hero": {
             "availability": "Calendario aperto per il primo trimestre 2027",
-            "eyebrow": "Formazione e adozione AI per aziende",
+            "eyebrow": "Formazione AI per aziende",
             "title": [
-                "Usate l'AI.",
-                "Non la state sfruttando."
+                "Formazione AI per aziende",
+                "Un flusso operativo per reparto."
             ],
-            "lead": "Le licenze sono pagate, gli account aperti, l'abitudine no. In quattro settimane il team impara a usare davvero gli strumenti che ha già, sui suoi documenti, e ogni reparto porta a casa un flusso che gira.",
+            "lead": "Quattro settimane dall'avvio alla verifica. Formiamo il vostro team sugli strumenti AI che già pagate, sui vostri documenti, e lasciamo un flusso operativo attivo per reparto. Nessuna licenza da comprare.",
             "primaryCta": "Scrivimi",
-            "secondaryCta": "Come funziona",
-            "pathLabel": "Il percorso",
-            "pathFoot": "Fasi 1 e 2 in un unico incarico. La fase 3 si quota a parte.",
+            "secondaryCta": "Vedi le quattro settimane",
+            "pathLabel": "Il programma",
+            "pathFoot": "Fasi 1 e 2 sono un unico incarico. La fase 3 si quota a parte.",
             "specs": [
                 {
                     "label": "Avvio",
@@ -401,7 +443,7 @@
                 },
                 {
                     "value": "1",
-                    "label": "flusso attivo per reparto"
+                    "label": "flusso operativo per reparto"
                 },
                 {
                     "value": "0",
@@ -410,93 +452,93 @@
             ]
         },
         "problem": {
-            "eyebrow": "Il punto di partenza",
+            "eyebrow": "Il problema",
             "title": [
-                "L'AI è accesa.",
-                "Nessuno sa se sta rendendo."
+                "Due o tre persone usano l'AI.",
+                "Gli altri lavorano come prima."
             ],
-            "lead": "Non è un problema di strumenti. È che nessuno vi ha detto come si usano bene, e non c'è un modo per accorgersene.",
+            "lead": "Il problema non sono le licenze. Nessuno ha mostrato al team cosa vuol dire usarle bene, e non avete un modo per capire se funziona.",
             "items": {
                 "licence": {
-                    "title": "Pagate, aperte, quasi usate",
-                    "body": "Due o tre persone le usano ogni giorno. Le altre hanno provato, non hanno trovato il modo, e sono tornate a fare come prima."
+                    "title": "Pagate, ma poco usate",
+                    "body": "Due o tre persone le usano ogni giorno. Gli altri hanno provato, non hanno trovato il modo, e sono tornati a lavorare come prima."
                 },
                 "generic": {
-                    "title": "Nessun metro per capire se andate bene",
-                    "body": "Ognuno ha il suo metodo, nessuno sa se è quello giusto, e non c'è un posto dove confrontarlo."
+                    "title": "Nessun modo per capire se funziona",
+                    "body": "Ognuno ha il proprio metodo. Nessuno sa se è quello giusto, e non c'è uno standard condiviso."
                 },
                 "rules": {
-                    "title": "Nessuno sa cosa ottimizzare",
-                    "body": "Tra «lo uso» e «lo uso bene» ci sono skill, dati, permessi e controlli. È lì che si guadagna tempo, ed è lì che nessuno vi ha accompagnato."
+                    "title": "Nessuno sa dove si perde tempo",
+                    "body": "Per usare bene l'AI servono competenze, dati, permessi e controlli. È lì che si recuperano ore, e nessuno ha accompagnato il vostro team."
                 }
             },
-            "closing": "Non serve un altro corso. Serve qualcuno che guardi come lavorate e vi mostri come farlo meglio."
+            "closing": "Non serve un altro corso generico. Serve qualcuno che guardi come lavora il vostro team e costruisca l'uso dell'AI intorno a quel lavoro."
         },
         "selfCheck": {
             "eyebrow": "Autodiagnosi",
-            "title": "Quanto la state usando, davvero?",
-            "lead": "Cinque domande, risposta sì o no. Non serve sapere come funziona l'AI: serve sapere cosa succede in azienda.",
+            "title": "Quanto usa davvero l'AI il vostro team?",
+            "lead": "Cinque domande sì o no su cosa succede in azienda. Non serve sapere come funziona l'AI.",
             "items": [
-                "Nell'ultima settimana l'AI l'ha aperta più di una persona.",
-                "Se un collega chiede come si fa una cosa con l'AI, la risposta è sempre la stessa.",
-                "Sapete quali documenti non vanno mai caricati in una chat.",
-                "Almeno un lavoro ripetitivo lo fa già l'AI, non solo qualcuno che ci ha provato.",
-                "Sapete dire quanto tempo vi fa risparmiare in un mese."
+                "Nell'ultima settimana l'AI l'ha usata più di una persona.",
+                "Se un collega chiede come fare una cosa con l'AI, la risposta è sempre la stessa.",
+                "Sapete quali documenti non vanno mai caricati in una chat AI.",
+                "Almeno un lavoro ripetitivo lo fa già l'AI, non solo qualcuno che ci ha provato una volta.",
+                "Sapete dire quante ore vi fa risparmiare in un mese."
             ],
             "yes": "Sì",
             "no": "No",
             "progress": "{answered} di {total} risposte",
-            "pending": "Rispondi alle cinque domande per vedere il risultato.",
+            "pending": "Rispondi a tutte e cinque le domande per vedere il risultato.",
             "mailSubject": "Formazione AI · autodiagnosi",
             "verdicts": [
                 {
                     "range": "0–1",
-                    "text": "Siete all'inizio: gli strumenti ci sono, l'uso no. È il punto da cui si recupera più in fretta.",
+                    "text": "Siete all'inizio: gli strumenti ci sono, l'uso no. È il punto in cui le quattro settimane servono di più.",
                     "cta": "Parliamone"
                 },
                 {
                     "range": "2–3",
-                    "text": "Qualcosa funziona, ma ognuno a modo suo. Il passo è rendere l'uso condiviso.",
-                    "cta": "Ti dico cosa manca"
+                    "text": "Qualcosa funziona, ma ognuno fa a modo suo. Il passo è un metodo condiviso per tutto il team.",
+                    "cta": "Dimmi cosa manca"
                 },
                 {
                     "range": "4–5",
-                    "text": "Siete più avanti della media. Il passo successivo sono i collegamenti ai vostri sistemi.",
+                    "text": "Il team usa già bene l'AI. Il passo successivo è collegare gli strumenti ai vostri sistemi.",
                     "cta": "Parliamo della fase 3"
                 }
             ]
         },
         "method": {
-            "eyebrow": "Il metodo",
+            "eyebrow": "Come funziona",
             "title": [
                 "Tre fasi.",
                 "Quattro settimane."
             ],
-            "lead": "Ogni fase porta un obiettivo, non una durata.",
+            "lead": "Un unico incarico copre le fasi 1 e 2 in quattro settimane, dall'avvio alla verifica. La fase 3 si quota a parte.",
             "phases": {
                 "base": {
                     "index": "01",
                     "tag": "Fase 1",
-                    "title": "Base comune",
-                    "objective": "Prompt, skill e dati per tutti",
-                    "body": "Due sessioni in aula unica, sui vostri account, esercizi divisi per reparto."
+                    "title": "Le basi per tutto il team",
+                    "objective": "Come scrivere prompt, usare skill condivise e proteggere i dati aziendali",
+                    "body": "Due sessioni con tutto il team, sui vostri account, con esercizi divisi per reparto."
                 },
                 "departments": {
                     "index": "02",
                     "tag": "Fase 2",
                     "title": "Un flusso per reparto",
                     "objective": "Un flusso reale, attivo sui vostri account",
-                    "body": "Questionario, intervista, sessione operativa, kit in cinque giorni, verifica in settimana quattro."
+                    "body": "Questionario, intervista e una sessione operativa per reparto. Il kit arriva entro cinque giorni, la verifica è nella settimana quattro."
                 },
                 "systems": {
                     "index": "03",
                     "tag": "Fase 3",
-                    "title": "Sistemi su misura",
-                    "objective": "Connettori e automazioni",
-                    "body": "Quando i flussi girano, li colleghiamo ai sistemi che già usate. Quotata a parte."
+                    "title": "Integrazione con i sistemi",
+                    "objective": "Colleghiamo i flussi ai sistemi che già usate",
+                    "body": "Dopo le quattro settimane, se scegliete di continuare: colleghiamo i flussi dei reparti ai sistemi che già usate. Quotata a parte."
                 }
             },
-            "weeksLabel": "Quattro settimane, così",
+            "weeksLabel": "Quattro settimane, settimana per settimana",
             "weeks": [
                 {
                     "index": "W1",
@@ -515,75 +557,75 @@
                     "title": "Verifica e correzioni"
                 }
             ],
-            "note": "Nessuna tariffa oraria e nessuna durata scritta nell'offerta: si quota per obiettivo."
+            "note": "Si quota per obiettivo, non a ora né a persona."
         },
         "deliverables": {
             "eyebrow": "Cosa resta",
             "title": [
-                "Non slide. Cose che girano."
+                "Cosa resta al team dopo le quattro settimane."
             ],
-            "lead": "Tutto caricato sui vostri account. I colleghi nuovi lo ereditano.",
+            "lead": "Tutto caricato sui vostri account, non in una presentazione. I nuovi colleghi lo ereditano.",
             "items": {
                 "skill": {
-                    "title": "Skill per reparto",
-                    "body": "Condivise e versionate, scritte insieme."
+                    "title": "Una skill AI riutilizzabile per reparto",
+                    "body": "Scritta con il team, condivisa con tutti e aggiornata nel tempo."
                 },
                 "instructions": {
-                    "title": "Istruzioni dell'assistente",
+                    "title": "Istruzioni per l'assistente AI",
                     "body": "Tono, formato e limiti di ogni reparto."
                 },
                 "sheets": {
                     "title": "Schede di flusso",
-                    "body": "Input, passaggi, controlli, responsabile."
+                    "body": "Cosa entra, i passaggi, i controlli e chi è responsabile."
                 },
                 "library": {
-                    "title": "Librerie di richieste",
+                    "title": "Librerie di prompt pronte all'uso",
                     "body": "Da cinque a dieci per reparto."
                 },
                 "policy": {
                     "title": "Bozza di policy AI",
-                    "body": "Cosa si può incollare, e chi valida."
+                    "body": "Cosa si può condividere con gli strumenti AI e chi lo controlla."
                 }
             }
         },
         "proof": {
-            "eyebrow": "Le prove",
+            "eyebrow": "Prima e dopo",
             "title": [
-                "Quanto tempo cambia"
+                "Tempo risparmiato per attività"
             ],
-            "lead": "I flussi dell'ultimo percorso, prima e dopo. Numeri obiettivo, non promesse: si sostituiscono con le misure del primo cliente.",
+            "lead": "Obiettivi presi dai flussi dell'ultimo percorso, prima e dopo. Sono obiettivi, non misure: verranno sostituiti con dati misurati.",
             "time": {
-                "title": "Tempo per attività, prima e dopo",
-                "caption": "Minuti per attività, presi dai flussi dell'ultimo percorso. Il badge dice se il numero è un obiettivo o una misura."
+                "title": "Minuti per attività, prima e dopo",
+                "caption": "Minuti per attività presi dai flussi dell'ultimo percorso. Il badge indica se il numero è un obiettivo o una misura."
             },
             "basis": {
                 "target": "Obiettivo",
                 "measured": "Misurato",
-                "placeholder": "Serie segnaposto"
+                "placeholder": "Segnaposto"
             },
             "activities": {
                 "report": "Relazione tecnica dai dati di impianto",
                 "offer": "Offerta tecnico-commerciale",
                 "filing": "Controllo pratica: GSE, incentivi, connessioni",
-                "notes": "Note di un incontro e follow-up"
+                "notes": "Dalle note di un incontro al follow-up"
             },
             "unit": "min",
             "minutes": "{minutes} min"
         },
         "clients": {
-            "eyebrow": "Chi lo usa",
+            "eyebrow": "Clienti",
             "title": "Aziende che lo usano",
-            "lead": "Stesso punto di partenza: strumenti già pagati e poca chiarezza su come usarli.",
+            "lead": "Stesso punto di partenza: strumenti AI già pagati e poca chiarezza su come usarli.",
             "note": "Nomi e marchi usati con permesso."
         },
         "calculator": {
             "eyebrow": "I vostri numeri",
-            "title": "Quanto tempo restituisce?",
-            "lead": "Muovi gli slider: conta l'ordine di grandezza, non il decimale.",
+            "title": "Quanto tempo potrebbe restituirvi?",
+            "lead": "Muovete gli slider per ottenere un ordine di grandezza annuale per la vostra azienda. È una stima, non un preventivo.",
             "people": "Persone coinvolte",
-            "hours": "Ore ripetitive a persona, ogni settimana",
+            "hours": "Ore ripetitive a persona a settimana",
             "hourly": "Costo orario aziendale",
-            "gain": "Quota di quel lavoro che l'assistente si prende",
+            "gain": "Quota di quel lavoro che l'AI può svolgere",
             "units": {
                 "people": "persone",
                 "hours": "h/settimana",
@@ -591,52 +633,52 @@
                 "gain": "%"
             },
             "outputs": {
-                "week": "Ore restituite ogni settimana",
-                "year": "Ore all'anno, 46 settimane lavorate",
+                "week": "Ore risparmiate ogni settimana",
+                "year": "Ore risparmiate all'anno (46 settimane lavorative)",
                 "value": "Valore all'anno",
-                "weeks": "Settimane di lavoro restituite"
+                "weeks": "Settimane di lavoro risparmiate"
             },
-            "disclaimer": "Presuppone che quelle ore vengano davvero riallocate, che è la parte che un corso non fa.",
+            "disclaimer": "Presuppone che le ore risparmiate vengano davvero riallocate: è la parte che un corso non fa.",
             "cta": "Chiedi un preventivo",
             "reset": "Reimposta",
             "mailSubject": "Formazione AI · richiesta preventivo",
-            "mailBody": "Ciao Matteo,\n\nvorrei un preventivo per il percorso di adozione AI. I nostri numeri:\n\nPersone: {people}\nOre ripetitive a persona a settimana: {hours}\nCosto orario: {hourly} €/h\nQuota che l'assistente può prendersi: {gain}%\n\nOre restituite ogni settimana: {week}\nOre all'anno: {year}\n\nGrazie,"
+            "mailBody": "Ciao Matteo,\n\nvorrei un preventivo per il programma di formazione AI. I nostri numeri:\n\nPersone coinvolte: {people}\nOre ripetitive a persona a settimana: {hours}\nCosto orario: {hourly} €/h\nQuota che l'AI può svolgere: {gain}%\n\nOre risparmiate ogni settimana: {week}\nOre risparmiate all'anno: {year}\n\nGrazie,"
         },
         "faq": {
             "eyebrow": "Domande",
             "title": [
-                "Quelle che arrivano prima della prima call."
+                "Le domande prima della prima call"
             ],
             "items": [
                 {
                     "question": "Dobbiamo comprare le licenze?",
-                    "answer": "No. Il percorso gira sugli account che avete già. Se state ancora scegliendo un piano, guardiamo insieme connettori e impostazioni di amministrazione prima che vi impegnate."
+                    "answer": "No. Il programma gira sugli account che avete già. Se state ancora scegliendo un piano, rivediamo insieme integrazioni e impostazioni di amministrazione prima che vi impegnate."
                 },
                 {
                     "question": "Quante persone possono partecipare?",
-                    "answer": "La base comune funziona da sei a trenta persone in un'aula; le sessioni per reparto si dimensionano sul reparto. L'offerta si quota per obiettivo, non a persona."
+                    "answer": "La base comune va da 6 a 30 persone in un'aula. Le sessioni per reparto si dimensionano sul reparto. Il programma si quota per obiettivo, non a persona."
                 },
                 {
                     "question": "Usiamo ChatGPT, non Claude. Funziona lo stesso?",
-                    "answer": "Il metodo non dipende dal fornitore: prompt, skill, connettori e regole sui dati si trasferiscono. Gli esercizi si adattano a quello che pagate già."
+                    "answer": "Sì. Il metodo non dipende dal fornitore: prompt, skill, integrazioni e regole sui dati si trasferiscono. Gli esercizi usano gli strumenti che già pagate."
                 },
                 {
                     "question": "Cosa serve da parte nostra?",
-                    "answer": "Un responsabile interno, un amministratore dell'account e un documento reale per reparto. Senza il documento, gli esercizi restano teorici."
+                    "answer": "Tre cose: un referente interno, un amministratore dell'account e un documento reale per reparto. Senza un documento reale, gli esercizi restano teorici."
                 },
                 {
                     "question": "E dopo le quattro settimane?",
-                    "answer": "Una verifica con le correzioni, poi una scelta: fermarsi, estendere le skill ad altri casi, o passare alla fase tre con i connettori ai vostri sistemi."
+                    "answer": "Facciamo una sessione di verifica e applichiamo le correzioni. Poi scegliete: fermarvi, estendere le skill ad altri casi o partire con la fase 3 e collegare i flussi ai vostri sistemi."
                 }
             ]
         },
         "cta": {
-            "eyebrow": "Un passo",
+            "eyebrow": "Il passo successivo",
             "title": [
-                "Dimmi quante persone,",
+                "Dimmi quante persone",
                 "e cosa fanno."
             ],
-            "lead": "Rispondo entro un giorno, con una risposta diretta: se il percorso vi serve, e da dove partire.",
+            "lead": "Scrivimi e ti rispondo entro un giorno: se il programma è adatto al vostro team e da dove partirebbe.",
             "button": "Scrivimi",
             "note": "Basato in Italia · In presenza nel Lazio, da remoto altrove"
         },
@@ -668,7 +710,7 @@
         },
         "breadcrumb": {
             "services": "Servizi",
-            "service": "Formazione e adozione AI"
+            "service": "Formazione AI per aziende"
         }
     },
     "seo": {
@@ -681,8 +723,8 @@
             "description": "Software, integrazione AI, visibilità nella ricerca e consulenza tecnica. Una persona che tiene la filiera, dal modello dati al pulsante di deploy."
         },
         "serviceAi": {
-            "title": "Formazione e adozione AI per aziende · Matteo Beltrame",
-            "description": "Le licenze sono pagate, l'abitudine no. Quattro settimane per usare davvero gli strumenti AI che avete già: due sessioni per tutto il team, un flusso di lavoro attivo per reparto, verifica alla quarta settimana."
+            "title": "Formazione AI per aziende · Matteo Beltrame",
+            "description": "Formazione AI per aziende in quattro settimane, sugli strumenti che già pagate: due sessioni per il team, un flusso operativo per reparto, nessuna licenza da comprare, verifica in settimana quattro."
         },
         "articles": {
             "title": "Il posto sicuro per nerd e sviluppatori",
@@ -695,7 +737,7 @@
         "ogSubtitle": {
             "articles": "Blog per nerd",
             "services": "Una persona, tutta la filiera",
-            "serviceAi": "Adozione AI, quattro settimane"
+            "serviceAi": "Formazione AI per aziende"
         }
     }
 }

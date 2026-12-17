@@ -3,7 +3,7 @@
         <div class="interests__grid ds-matrix ds-bleed">
             <DsSectionHead
                 class="ds-head-row"
-                index="04"
+                index="05"
                 :eyebrow="$t('interests.eyebrow')"
                 :title="interestsTitle"
                 :lead="$t('interests.lead')"

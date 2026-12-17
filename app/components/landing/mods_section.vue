@@ -5,7 +5,7 @@
                 <img src="/icons/minecraft_logo.svg" alt="" aria-hidden="true" class="mods__watermark" loading="lazy" />
                 <div class="mods__copy-inner">
                     <div class="mods__label">
-                        <span class="mono-micro mods__index">05</span>
+                        <span class="mono-micro mods__index">06</span>
                         <span class="eyebrow">{{ $t("mods.label") }}</span>
                     </div>
                     <h3 class="display-md mods__title">{{ $t("mods.title") }}</h3>

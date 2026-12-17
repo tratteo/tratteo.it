@@ -3,6 +3,7 @@
         <LandingHeroSection />
         <LandingMarqueeStrip />
         <LandingServicesSection />
+        <LandingAiTrainingSection />
         <LandingWorkSection />
         <LandingAboutSection />
         <LandingInterestsSection />

@@ -18,7 +18,7 @@
 
                     <div class="article__meta">
                         <div v-if="data.tags?.length" class="article__tags">
-                            <span v-for="tag in data.tags" :key="tag" class="article__tag mono-micro"> <span class="article__tag-hash">#</span>{{ tag }} </span>
+                            <span v-for="tag in data.tags" :key="tag" class="article__tag mono-micro"><span class="article__tag-hash">#</span>{{ tag }}</span>
                         </div>
 
                         <div v-if="techs.length" class="article__stack">
@@ -384,21 +384,21 @@ function updateMeta() {
 .article__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: 0.15rem 0;
 }
 
 .article__tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15rem;
-    padding: 0.3rem 0.55rem;
-    border: var(--ds-hair) solid var(--ds-line-strong);
-    border-radius: var(--ds-r-control);
-    background: var(--ds-surface-3);
-    color: var(--ds-text);
+    color: var(--ds-text-muted);
+}
+
+.article__tag + .article__tag::before {
+    content: "·";
+    padding-inline: 0.35rem;
+    color: var(--ds-text-faint);
 }
 
 .article__tag-hash {
+    margin-right: 0.1rem;
     color: var(--ds-text-faint);
 }
 
